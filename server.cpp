@@ -17,6 +17,12 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
 #include <sstream>
 #include <iostream>
 #include <string>
+
+#include <cstdlib>
+#include <fcntl.h>
+#include <sys/ioctl.h>
+#include <unistd.h>
+
 #include <crow.h>
 
 #include "farismuhd.h"
@@ -28,6 +34,30 @@ static inline bool is_safe_subpath(const std::string& p) {
            p.find("..") == std::string::npos &&
            p.find('/')  == std::string::npos &&
            p.find('\\') == std::string::npos;
+}
+
+static int detect_width(std::string& source) {
+    winsize ws{};
+
+    if (ioctl(STDERR_FILENO, TIOCGWINSZ, &ws) == 0 && ws.ws_col > 0) {
+        source = "terminal";
+        return ws.ws_col;
+    }
+
+    if (const char* tty = std::getenv("LOG_TTY")) {
+        int fd = open(tty, O_WRONLY | O_NOCTTY);
+        if (fd >= 0) {
+            bool ok = ioctl(fd, TIOCGWINSZ, &ws) == 0 && ws.ws_col > 0;
+            close(fd);
+            if (ok) {
+                source = tty;
+                return ws.ws_col;
+            }
+        }
+    }
+
+    source = "default";
+    return 100;
 }
 
 static fs::path find_index(const fs::path& base) {
@@ -257,7 +287,8 @@ int main(int argc, char* argv[]) {
     if (argc > 0)
         fs::current_path(fs::weakly_canonical(argv[0]).parent_path());
 
-    crow::SimpleApp app;
+    App app;
+    app.loglevel(crow::LogLevel::Warning);
 
     git_main(app);
 
@@ -399,7 +430,11 @@ int main(int argc, char* argv[]) {
         return serve_error(404, base);
     });
 
-    std::cout << "Server running on: " << HOST << ':' << PORT << '\n';
+    std::string width_source;
+    log_width = std::max(40, detect_width(width_source));
+
+    std::cout << "Server on: " << HOST << ':' << PORT << '\n'
+              << "Log width: " << log_width << " columns (" << width_source << ")" << std::endl;
 
     app.port(PORT).multithreaded().run();
     return 0;

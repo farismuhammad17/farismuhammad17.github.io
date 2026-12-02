@@ -10,11 +10,7 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
 ----------------------------------------------------------------
 */
 
-#include <sys/wait.h>
-#include <unistd.h>
-
 #include <algorithm>
-#include <cerrno>
 #include <filesystem>
 #include <fstream>
 #include <sstream>
@@ -337,7 +333,7 @@ static crow::response redirect_to_github(
     return res;
 }
 
-void git_main(crow::SimpleApp& app) {
+void git_main(App& app) {
     CROW_ROUTE(app, "/repo/<string>/info/refs")
     .methods(crow::HTTPMethod::GET)
     ([](const crow::request& req, const std::string& project) {
