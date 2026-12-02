@@ -1,4 +1,12 @@
 User-agent: *
-Allow: /
+Disallow: /repo/*/*.md
+
+# Block git CLI
+Disallow: /*.git/
+Disallow: /*/info/refs
+Disallow: /*/git-upload-pack
+Disallow: /*/git-receive-pack
+
+Disallow: /cdn-cgi/
 
 Sitemap: https://git.farismuhd.dev/sitemap.xml
