@@ -256,8 +256,40 @@ a:hover {
     background-position: 0 0, 0 var(--nudge);
 }
 
-.paper :where(p, ul, ol, blockquote, figure, pre, table, .sticky, .row, img) {
-    margin: 0 0 var(--line);
+.paper table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 2px solid var(--text);
+    border-radius: 6px;
+    background: var(--bg);
+}
+
+.paper th,
+.paper td {
+    padding: 6px 14px;
+    text-align: left;
+    vertical-align: top;
+    font-weight: 400;
+    border-bottom: 2px solid var(--text);
+}
+
+.paper :is(th, td):not(:last-child) {
+    border-right: 2px solid var(--text);
+}
+
+.paper tbody tr:last-child > * {
+    border-bottom: none;
+}
+
+.paper th {
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.paper thead th {
+    color: var(--text);
+    border-bottom-width: 3px;
 }
 
 .paper h1 {
@@ -548,6 +580,15 @@ a:hover {
 
     .paper pre {
         padding: 0 10px;
+    }
+
+    .paper th,
+    .paper td {
+        padding: 4px 10px;
+    }
+
+    .paper th {
+        white-space: normal;
     }
 
     .paper .row {

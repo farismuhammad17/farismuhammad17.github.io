@@ -15,7 +15,7 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Site</title>
+        <title>Site Notes</title>
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,24 +44,44 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
             </nav>
 
             <section class="note">
-                <div class="sticky">Note to flex: the table of contents are dynamically generated using JavaScript for ease of writing.</div>
+                <div class="sticky">Note to flex: the table of contents is dynamically generated using JavaScript for ease of writing.</div>
 
                 <p>
                     A while back, when I was in class 11, I asked my Dad to buy me a Raspberry Pi. Why? I don't know. I didn't even know how
                     one worked or how to make it work, but I knew I really wanted one.
                 </p>
 
+                <table>
+                    <tr><th colspan="2">Hardware</th></tr>
+                    <tr><th>Board</th>       <td>Raspberry Pi 3 Model B+</td></tr>
+                    <tr><th>RAM</th>         <td>1 GB</td></tr>
+                    <tr><th>Storage</th>     <td>32 GB SanDisk microSD (system)</td></tr>
+                    <tr><th>Logs</th>        <td>HP USB 2.0 flash drive (64 GB)</td></tr>
+                    <tr><th>Cooling</th>     <td>Metal case, dual fans on 5V GPIO, thermal pads</td></tr>
+                    <tr><th>Display</th>     <td>Frontech monitor over HDMI (for live logs)</td></tr>
+
+                    <tr><th colspan="2">Software</th></tr>
+                    <tr><th>OS</th>          <td>Raspberry Pi OS Lite (64-bit)</td></tr>
+                    <tr><th>Backend</th>     <td>Crow (C++ web framework)</td></tr>
+
+                    <tr><th colspan="2">Network</th></tr>
+                    <tr><th>Domain</th>      <td>farismuhd.dev; registered via name.com</td></tr>
+                    <tr><th>DNS</th>         <td>Cloudflare; wildcard *.farismuhd.dev</td></tr>
+                    <tr><th>Ingress</th>     <td>Cloudflare Tunnel (cloudflared)</td></tr>
+                    <tr><th>Caching</th>     <td>Edge Cache TTL of 30 days; Tiered Cache</td></tr>
+                </table>
+
                <h2>The Server</h2>
 
                <p>
-                   A Raspberry Pi is, basically, a small computer (generally called a "microprocessor"). At the time, I wanted one just to see
-                   how it worked. I had no genuine use of it; I was not in need of it; it's use was my happiness of owning one.
+                   A Raspberry Pi is, basically, a small single-board computer. At the time, I wanted one just to see
+                   how it worked. I had no genuine use of it; I was not in need of it; its use was my happiness of owning one.
                </p>
 
                <p>
                    Fast forward a year and I find out about the <a href="https://education.github.com/pack">GitHub student pack</a>. As if
-                   closed doors opened themselves (I never made my father spend anything for my "small computer hobby"), I rummaged through
-                   the thing and found the <a href="https://name.com">name.com</a> offer.
+                   closed doors opened themselves, I rummaged through the thing and found the <a href="https://name.com">name.com</a> offer
+                   (and at least this time, my dad didn't have to pay for anything for my "hobby").
                </p>
 
                <figure class="photo tape"><img src="/assets/site_full_setup.png" alt="Full setup"><figcaption>This is what's running this rn.</figcaption></figure>
@@ -75,19 +95,19 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
 
                <p>
                    A while before I wrote the backend for this website, I experimented with a local server using Python's
-                   <a href="https://flask.palletsprojects.com/en/stable/">Flask</a> module. Safe to say: I found a Raspberry Pi 3's 1 GB of RAM
-                   fills up quite fast. Since the Raspberry Pi didn't support downloading additional RAM, this meant that I would have to find
-                   a way to reduce the RAM usage if I were to use this microprocessor as my server.
+                   <a href="https://flask.palletsprojects.com/en/stable/">Flask</a> module. Safe to say: I found Python too
+                   slow for my purposes. Since the Raspberry Pi didn't support downloading additional RAM or installing more
+                   CPU cores, I was forced to find a way to improve things somehow.
                </p>
 
                <p>
-                   The solution was trivial. The real RAM eater was the programming language itself, Python. So, I switched to using C++ with
+                   The solution was trivial. The real slowpoke was the programming language itself, Python. So, I switched to using C++ with
                    the <a href="https://crowcpp.org/master/">Crow</a> library. It was similar enough to Flask, that I found no difficulty
                    picking it up, but offered the same speed as C++.
                </p>
 
                <p>
-                   After registering my domain through Cloudflare (I don't know the exact terminologies for this, I just know it's possible), I
+                   After adding my domain to Cloudflare and pointing its nameservers to it (Cloudflare feels better than just using name.com), I
                    ran through the steps to set up a Cloudflare tunnel on the Raspberry Pi. Testing it, I found the server functioning perfectly.
                    The whole process did help me realise an architecture for the server that would make the frontend trivial.
                </p>
@@ -100,7 +120,7 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
 
                <p>
                    The main <code>farismuhd.dev</code> domain's frontend can live inside a "root" folder. But, suppose, I want to support
-                   <code>abc.farismuhd.dev</code>. The safe way is to register that subdomain with cloudflare and run it on the pi on
+                   <code>abc.farismuhd.dev</code>. The safe way is to register that subdomain with Cloudflare and run it on the pi on
                    another port.
                </p>
 
@@ -123,12 +143,12 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
                <h3>My GitHub</h3>
 
                <p>
-                   Hosting my own repositories is signficantly cooler in the eyes of mankind than to let GitHub host it for you for free. The 'git'
+                   Hosting my own repositories is significantly cooler in the eyes of mankind than to let GitHub host it for you for free. The 'git'
                    subdomain contains the source code to my open source projects, but introduced its own problems.
                </p>
 
                <p>
-                   Imagine how cool <code>git clone https://git.farismuhd.dev/repo/farix</code> would be. Obviously, I could obviously just
+                   Imagine how cool <code>git clone https://git.farismuhd.dev/repo/farix</code> would be. Obviously, I <i>could</i> just
                    reinvent GitHub (the wheel of software), or just not. Why not just create the API git would need and just route those
                    straight to GitHub into the appropriate GitHub repositories. I already have them on GitHub, so I might as well, and it is
                    also more standard. It's not laziness. It's for user experience.
@@ -146,7 +166,7 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
 
                <p>
                    I just bought the first one I found on Amazon (my parents only trust Amazon), and was ecstatic to fit it in. I also
-                   finally got use of the weird pikes on the side of the pi (GPIO pins). After putting in the thermal pads, I put the
+                   finally got use of the weird thorns on the side of the pi (GPIO pins). After putting in the thermal pads, I put the
                    fans over them; screwed them in; connected the red wire to the 5V GPIO pin and the black to the ground. When I turned
                    it on, the fans started spinning, and the pi has never not been 37 celsius since.
                </p>
@@ -163,13 +183,13 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
 
                <p>
                    I didn't even buy it for the website or logs. I just had it, because I asked my Dad (for the umpteenth time for a "hobby")
-                   to buy me one to connect to my laptop. It was nice, because Windows 11 was finnicky with HDMI so I slowly stopped using it.
+                   to buy me one to connect to my laptop. It was nice, because Windows 11 was finicky with HDMI so I slowly stopped using it.
                    Not wanting to look like I wasted the cost of 130.43 coffees, I wired up the pi to the monitor.
                </p>
 
                <p>
                    To my surprise, it looked cooler than I expected it to be, so I kept it. It did make the wiring more of a pain, but
-                   sacrifices have to made in the name of coolness.
+                   sacrifices have to be made in the name of coolness.
                </p>
             </section>
         </main>
