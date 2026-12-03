@@ -2,10 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
     <url><loc>https://git.farismuhd.dev/</loc></url>
-    <url><loc>https://git.farismuhd.dev/CodeServer.py</loc></url>
-    <url><loc>https://git.farismuhd.dev/Detrace</loc></url>
-    <url><loc>https://git.farismuhd.dev/farix</loc></url>
-    <url><loc>https://git.farismuhd.dev/LedgerMap</loc></url>
-    <url><loc>https://git.farismuhd.dev/LogicGates</loc></url>
+    <url><loc>https://git.farismuhd.dev/repo/CodeServer.py</loc></url>
+    <url><loc>https://git.farismuhd.dev/repo/Detrace</loc></url>
+    <url><loc>https://git.farismuhd.dev/repo/farix</loc></url>
+    <url><loc>https://git.farismuhd.dev/repo/LedgerMap</loc></url>
+    <url><loc>https://git.farismuhd.dev/repo/LogicGates</loc></url>
 
 </urlset>

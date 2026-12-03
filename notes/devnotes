@@ -1,0 +1,36 @@
+SYNTAX (very forgettable)
+
+    New page:
+        1. copy pages/small-angle-sine.html → pages/whatever.html
+        2. change <title> and the <h1>
+        3. add a link in index.html under Drafts:
+           <li><a href="/whatever">Title</a>: one-line description.</li>
+
+    New section:
+
+        <hr>
+        <section class="note">
+            <h2>Title</h2>
+            <p>Text...</p>
+        </section>
+
+    Inside a section:
+        <h3>text</h3>                       subheading
+        <p>text</p>                         normal writing
+        <mark>text</mark>                   highlighter
+        <s>text</s>                         scribbled out
+        <b>text</b> / <i>text</i>           bold / italic
+        <code>text</code>                   inline code
+        <pre><code>...</code></pre>         code block (keeps spacing exactly)
+        <ul> / <ol> with <li>               lists
+        <ul class="todo"><li>..</li><li class="done">..</li></ul>   checklist
+        <blockquote>text</blockquote>       quote
+        <div class="sticky">text</div>      sticky note
+        <figure class="photo"><img src="..." alt=""><figcaption>caption</figcaption></figure>
+        <figure class="photo tape">...</figure>                     photo with tape
+        <div class="row"> figures... </div>                         photos side by side
+        <img src="..." alt="">              plain image, no frame
+
+    - in <pre><code>, write < as &lt; and > as &gt;
+    - code inside <pre> starts right after <code>, so don't put a line break there
+        or you'll get an empty first line

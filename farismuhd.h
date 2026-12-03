@@ -27,7 +27,9 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
 // PRODUCTION
 // 0: Local testing / development
 // 1: Production
-#define PRODUCTION 1
+#ifndef PRODUCTION
+    #define PRODUCTION 1
+#endif
 
 #if PRODUCTION
     #define HOST "farismuhd.dev"
@@ -42,7 +44,9 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
 
 #define GITHUB_USERNAME "farismuhammad17"
 
-inline int log_width = 100;
+#define DEFAULT_LOG_WIDTH 160
+
+inline int log_width = DEFAULT_LOG_WIDTH;
 
 struct RequestLogger {
     struct context { std::chrono::steady_clock::time_point start; };
