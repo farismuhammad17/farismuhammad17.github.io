@@ -37,6 +37,13 @@ $(TARGET): $(SRCS)
 	fi
 	$(CXX) $(CXXFLAGS) $(INCLUDES) $(SRCS) -o $(TARGET) $(LDFLAGS)
 
+localhost:
+	@if [ ! -d "$(CROW_DIR)/include" ] || [ ! -d "$(ASIO_DIR)/asio/include" ]; then \
+		echo "Missing dependencies in $(DEPS_DIR)/. Run 'make deps'."; \
+		exit 1; \
+	fi
+	$(CXX) $(CXXFLAGS) $(INCLUDES) $(SRCS) -o $(TARGET) $(LDFLAGS) -DPRODUCTION=0
+
 run: $(TARGET)
 	$(TARGET)
 

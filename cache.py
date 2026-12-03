@@ -26,6 +26,7 @@ def main() -> None:
         f"https://{DOMAIN}/",
         f"https://git.{DOMAIN}/",
         f"https://archive.{DOMAIN}/",
+        f"https://notes.{DOMAIN}/",
     ]
 
     for page in list(found):
@@ -67,7 +68,7 @@ def main() -> None:
             rel = quote(path.relative_to(git_css).as_posix())
             found.append(f"https://git.{DOMAIN}/css/{rel}")
 
-    # PDF archives
+    # Archives
     archive_pdfs = Path("archive/pages")
     if archive_pdfs.exists():
         for path in archive_pdfs.glob("*.pdf"):
@@ -78,6 +79,28 @@ def main() -> None:
         for path in archive_css.glob("*.css"):
             rel = quote(path.relative_to(archive_css).as_posix())
             found.append(f"https://archive.{DOMAIN}/css/{rel}")
+
+    # Notes
+    notes_css = Path("notes/css")
+    if notes_css.exists():
+        for path in notes_css.glob("*.css"):
+            rel = quote(path.relative_to(notes_css).as_posix())
+            found.append(f"https://notes.{DOMAIN}/css/{rel}")
+    notes_js = Path("notes/js")
+    if notes_js.exists():
+        for path in notes_js.glob("*.js"):
+            rel = quote(path.relative_to(notes_js).as_posix())
+            found.append(f"https://notes.{DOMAIN}/js/{rel}")
+    notes_assets = Path("notes/assets")
+    if notes_assets.exists():
+        for path in notes_assets.glob("*.png"):
+            rel = quote(path.relative_to(notes_assets).as_posix())
+            found.append(f"https://notes.{DOMAIN}/assets/{rel}")
+    notes_pages = Path("notes/pages")
+    if notes_pages.exists():
+        for path in notes_pages.glob("*.html"):
+            rel = quote(path.relative_to(notes_pages).with_suffix("").as_posix())
+            found.append(f"https://notes.{DOMAIN}/{rel}")
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         pool.map(warm_url, found)

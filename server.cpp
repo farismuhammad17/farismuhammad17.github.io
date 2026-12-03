@@ -57,7 +57,7 @@ static int detect_width(std::string& source) {
     }
 
     source = "default";
-    return 100;
+    return DEFAULT_LOG_WIDTH;
 }
 
 static fs::path find_index(const fs::path& base) {
