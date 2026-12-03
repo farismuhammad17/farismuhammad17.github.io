@@ -381,7 +381,7 @@ function render() {
     ctx.fillStyle = '#888899';
     ctx.font = '12px Courier New, monospace';
     const hexStr = '0x' + accumulator.toString(16).padStart(2, '0').toUpperCase();
-    const valueLabel = `= ${accumulator} (${hexStr})`;
+    const valueLabel = `${cfg.mobile ? '' : '= '}${accumulator} (${hexStr})`;
     if (cfg.mobile) {
         ctx.textAlign = 'right';
         ctx.fillText(valueLabel, incBtn.x + incBtn.w, 34);
