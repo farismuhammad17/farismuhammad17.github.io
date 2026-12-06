@@ -27,6 +27,7 @@ def main() -> None:
         f"https://git.{DOMAIN}/",
         f"https://archive.{DOMAIN}/",
         f"https://notes.{DOMAIN}/",
+        f"https://farix.{DOMAIN}/",
     ]
 
     for page in list(found):
@@ -40,7 +41,7 @@ def main() -> None:
     # Root
     root_assets = Path("root/assets")
     if root_assets.exists():
-        for path in root_assets.glob("*.png"):
+        for path in root_assets.glob("*.jpg"):
             rel = quote(path.relative_to(root_assets).as_posix())
             found.append(f"https://{DOMAIN}/assets/{rel}")
     root_css = Path("root/css")
@@ -93,7 +94,7 @@ def main() -> None:
             found.append(f"https://notes.{DOMAIN}/js/{rel}")
     notes_assets = Path("notes/assets")
     if notes_assets.exists():
-        for path in notes_assets.glob("*.png"):
+        for path in notes_assets.glob("*.jpg"):
             rel = quote(path.relative_to(notes_assets).as_posix())
             found.append(f"https://notes.{DOMAIN}/assets/{rel}")
     notes_pages = Path("notes/pages")
