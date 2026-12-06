@@ -149,6 +149,7 @@ crow::response serve_error_impl(
 
 std::string mime_for(const fs::path& path);
 crow::response serve_file(
+    const crow::request& req,
     const fs::path& path,
     const std::string& mime = ""
 );
