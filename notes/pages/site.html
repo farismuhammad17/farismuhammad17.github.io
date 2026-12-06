@@ -140,6 +140,19 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
                    must follow. This makes it so that the server code is actually simpler and doesn't deal with specific cases for each subdomain.
                </p>
 
+               <h3>Compression</h3>
+
+               <p>
+                   Some types of files are really big and, network wise, it's better to send smaller files around. A bigger file requires more
+                   packets to send from the server. The solution was to make the server serve brotli and gzip compressed files if they exist.
+               </p>
+
+               <p>
+                   If the request header accepts it, the server would search for the file name suffixed with '.br' and '.gz'. If found, it would
+                   serve the brotli file; if a brotli file was not found, it would serve the gzip file; if that is also not found, the serve gives
+                   the standard file.
+               </p>
+
                <h3>My GitHub</h3>
 
                <p>

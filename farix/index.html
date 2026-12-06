@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<!--
+----------------------------------------------------------------
+Copyright (c) 2026 Faris Muhammad. All rights reserved.
+
+    Unauthorized copying, modification, distribution, or use of
+    this file, via any medium, is strictly prohibited without
+    prior written permission.
+
+- farismuhd.dev
+----------------------------------------------------------------
+-->
+
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Farix OS</title>
+        <meta name="description" content="Farix OS: a 64-bit operating system for x86, written from scratch, with early ARM support.">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+    <body>
+        <header class="topbar">
+            <a href="https://farismuhd.dev/" class="brand">Faris Muhammad</a>
+            <a href="/" class="here">farix.farismuhd.dev</a>
+        </header>
+
+        <section class="banner">
+            <div class="banner-inner">
+                <div class="banner-text">
+                    <p class="kicker">// operating system</p>
+                    <h1>Farix OS</h1>
+                    <p class="tagline">A 64-bit operating system for x86, with early ARM support.</p>
+
+                    <div class="actions">
+                        <a class="btn btn-primary" href="https://git.farismuhd.dev/repo/farix">Source code</a>
+                        <a class="btn btn-ghost" href="https://github.com/farismuhammad17/farix" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </div>
+
+                <figure class="screen">
+                    <div class="screen-bar">
+                        <span></span><span></span><span></span>
+                        <em>farix.iso</em>
+                    </div>
+                    <img src="/assets/onboot.png" alt="Farix kernel shell right after boot" width="1902" height="1067">
+                </figure>
+            </div>
+        </section>
+
+        <main class="container">
+            <section class="section">
+                <h2>Timeline</h2>
+
+                <div class="timeline">
+
+                    <div class="event">
+                        <time>Feb 16, 2026</time>
+                        <div class="body">
+                            <h3>Initial commit</h3>
+                            <p>
+                                A bootable kernel with an IDT, a keyboard driver, and a VGA text terminal. The physical memory
+                                manager, virtual memory manager (paging), and kernel heap followed the next day.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="event">
+                        <time>Feb 20, 2026</time>
+                        <div class="body">
+                            <h3>Threading</h3>
+                            <p>Multitasking with a simple round-robin scheduler.</p>
+                        </div>
+                    </div>
+
+                    <div class="event">
+                        <time>Feb 21, 2026</time>
+                        <div class="body">
+                            <h3>RAM disk</h3>
+                            <p>A temporary file system that lives entirely in RAM, so I could build file operations before having real storage.</p>
+                        </div>
+                    </div>
+
+                    <div class="event">
+                        <time>Feb 23, 2026</time>
+                        <div class="body">
+                            <h3>FAT32</h3>
+                            <p>Real, persistent storage: a FAT32 file system on top of an ATA disk driver.</p>
+                        </div>
+                    </div>
+
+                    <div class="event">
+                        <time>Feb 27, 2026</time>
+                        <div class="body">
+                            <h3>Newlib</h3>
+                            <p>Ported Newlib to give the kernel a standard C library, instead of writing one from scratch.</p>
+                        </div>
+                    </div>
+
+                    <div class="event">
+                        <time>Feb 28, 2026</time>
+                        <div class="body">
+                            <h3>Mouse</h3>
+                            <p>A PS/2 mouse driver, used only for scrolling the terminal. There is no cursor yet.</p>
+                        </div>
+                    </div>
+
+                    <div class="event">
+                        <time>Mar 4, 2026</time>
+                        <div class="body">
+                            <h3>ELF loader</h3>
+                            <p>Parses basic ELF executables and launches them as user-mode programs.</p>
+                        </div>
+                    </div>
+
+                    <div class="event">
+                        <time>Mar 24, 2026</time>
+                        <div class="body">
+                            <h3>Rewrite in C</h3>
+                            <p>
+                                C++ strings and vectors hid too much from me: every allocation and copy happened behind my back, and
+                                they kept causing crashes I couldn't trace. I rewrote the whole kernel in C to have full control over
+                                exactly what code runs inside it.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="event">
+                        <time>Mar 29, 2026</time>
+                        <div class="body">
+                            <h3>Kernel crash handling</h3>
+                            <p>
+                                A blue screen for every CPU exception (IDT vectors 0 to 31), showing the exception, the faulting
+                                address, and the register values.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="event">
+                        <time>Mar 31, 2026</time>
+                        <div class="body">
+                            <h3>Fixing the ELF loader</h3>
+                            <p>
+                                Programs never loaded or ran properly, and it took weeks to find out why: paging wasn't enabled. The
+                                code that switched it on had been accidentally deleted in a commit on Mar 8, and the loader
+                                depended on it.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="event">
+                        <time>Apr 3, 2026</time>
+                        <div class="body">
+                            <h3>Hardware Abstraction Layer</h3>
+                            <p>
+                                The kernel was tied too closely to x86, and I wanted to support ARM later without rewriting everything.
+                                The HAL keeps architecture-specific code behind one interface, so the rest of the kernel stays the same
+                                on every CPU.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="event">
+                        <time>Apr 4, 2026</time>
+                        <div class="body">
+                            <h3>UART</h3>
+                            <p>
+                                Serial output to the host machine. Debug logs can now be saved and searched as text (or handed to an
+                                LLM to dig through) instead of being read off the screen.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="event">
+                        <time>Apr 5, 2026</time>
+                        <div class="body">
+                            <h3>A better scheduler</h3>
+                            <p>
+                                Tasks are now stored as a tree: every task a program creates becomes its child. The scheduler walks
+                                the tree with O(1) pointer moves per switch, and a task's share of CPU time comes from its position in
+                                the tree, so there's no need for separate priority values.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="event">
+                        <time>Apr 8, 2026</time>
+                        <div class="body">
+                            <h3>PCI</h3>
+                            <p>
+                                A kernel's job is to talk to hardware, so it needed a way to find it. PCI enumeration lets the kernel
+                                discover devices, like storage controllers, instead of assuming where they are.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="event">
+                        <time>Apr 11, 2026</time>
+                        <div class="body">
+                            <h3>ACPICA</h3>
+                            <p>
+                                Got ACPICA, Intel's reference ACPI implementation, running inside the kernel. It meant writing about 45
+                                OS-layer functions for it (memory, locks, interrupts, timers), but that is still far easier than
+                                writing an ACPI interpreter myself.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="event">
+                        <time>Apr 14, 2026</time>
+                        <div class="body">
+                            <h3>First run on real hardware</h3>
+                            <p>
+                                Booted Farix on a real laptop for the first time. It threw page fault after page fault, like the one
+                                below, but I eventually got it running cleanly.
+                            </p>
+                            <img src="/assets/errors.jpg" loading="lazy" alt="Farix blue screen on an HP Pavilion g6 laptop, showing a page fault during ACPI initialisation">
+                        </div>
+                    </div>
+
+                    <div class="event">
+                        <time>Apr 15, 2026</time>
+                        <div class="body">
+                            <h3>User system calls</h3>
+                            <p>A basic system call interface for user-mode programs, which meant filling in all the remaining Newlib stubs.</p>
+                        </div>
+                    </div>
+
+                    <div class="event">
+                        <time>Apr 25, 2026</time>
+                        <div class="body">
+                            <h3>APIC</h3>
+                            <p>
+                                Replaced the legacy 8259 PIC with the APIC. Newer hardware like AHCI depends on it, and so does running
+                                on more than one core.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="event">
+                        <time>May 20, 2026</time>
+                        <div class="body">
+                            <h3>AHCI</h3>
+                            <p>A SATA (AHCI) driver that works on real hardware, replacing ATA as the main storage driver.</p>
+                        </div>
+                    </div>
+
+                    <div class="event">
+                        <time>May 21, 2026</time>
+                        <div class="body">
+                            <h3>Power, thermal, and battery</h3>
+                            <p>
+                                Finally put ACPI to real use: shutting the machine down, reading temperatures, controlling the fan,
+                                and reading the battery.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="event">
+                        <time>Jul 14, 2026</time>
+                        <div class="body">
+                            <h3>x86-64</h3>
+                            <p>
+                                Ported the kernel to 64-bit and dropped 32-bit x86 entirely. There was no real reason to keep it,
+                                and supporting only 64-bit simplifies a lot.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="event">
+                        <time>Jul 17, 2026</time>
+                        <div class="body">
+                            <h3>FXTools</h3>
+                            <p>
+                                The Makefile had become horrible to manage, so I first replaced it with my own tool, "m" (for make).
+                                Eventually "m" became a pain to manage too, and the name mtools was already taken. FXTools is the final
+                                replacement: a modular build system, designed so that it never has to be replaced again.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="event">
+                        <time>Jul 18, 2026</time>
+                        <div class="body">
+                            <h3>System modules</h3>
+                            <p>
+                                Around this time I got a Raspberry Pi 3B+, which has only 1 GB of RAM. Farix's ARM port was still early,
+                                but the Pi gave me the idea for a kernel whose main goal is to use as little RAM as possible.
+                            </p>
+                            <p>
+                                Like a microkernel, Farix would be split into separate "system modules", so a machine only loads the
+                                parts it actually uses. Unlike a microkernel, the modules run in kernel space, so they keep the speed of a
+                                monolithic kernel. In that sense they are closer to Linux's loadable kernel modules. The UART was the
+                                first system module, since it was the simplest, and it worked.
+                            </p>
+                            <p>
+                                This would prove to be my greatest foe for the rest of the year.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="event">
+                        <time>Jul 19, 2026</time>
+                        <div class="body">
+                            <h3>PIT system module</h3>
+                            <p>
+                                The timer was the natural next module to move. Unlike the UART, the PIT runs on interrupts, so system
+                                modules now needed a way to register their own handlers in the IDT.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="event">
+                        <time>Jul 26, 2026</time>
+                        <div class="body">
+                            <h3>Keyboard system module</h3>
+                            <p>
+                                The earlier modules only took in data and processed it. The keyboard actively sends data out, so it
+                                had to be done right. That is where a deeper problem showed up: the modules were built as raw binaries,
+                                so they didn't know where in memory they had been loaded.
+                            </p>
+                            <p>
+                                I had to manually add and subtract each module's load address. Over time, errors got harder and harder
+                                to track down, because the addresses in the debug output no longer matched the code.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>Currently working on</h2>
+
+                <div class="card">
+                    <p>
+                        Farix is currently paused while I focus on my Class 12 board exams and other projects. It also has a bug that I
+                        have no idea how to fix yet.
+                    </p>
+                    <p>
+                        To fix the address problem, I wanted Farix to load system modules as ELF files instead of the raw binaries I
+                        first made them as. That made compiling more complicated, so I split the build steps up in FXTools. I also
+                        added an option to output the compiled code as assembly, to check that variables were being addressed relative
+                        to RIP correctly.
+                    </p>
+                    <p>
+                        Then the kernel had to parse each module's relocation entries itself, load the module into RAM at the right
+                        place, and pass it the "Kernel API": a table of functions that connects the kernel to the system modules, and
+                        system modules to each other.
+                    </p>
+                    <p>
+                        It was going well. Keyword: was. The next modules to move were, of course, the storage drivers and FAT32. I
+                        moved ATA and AHCI over, and they worked. Then I moved FAT32 while keeping the kernel's own AHCI driver, and
+                        that worked too. With both modules working on their own, I removed the kernel's built-in AHCI and FAT32 and
+                        made the two modules talk to each other directly.
+                    </p>
+                    <p>
+                        I cannot begin to explain what happened. When they pass data to each other, AHCI and FAT32 agree on where the
+                        data is, but somehow see different values there.
+                    </p>
+                    <p>
+                        From experience, I assumed it was the VMM. Maybe that region of memory wasn't mapped? I checked, and it was
+                        mapped correctly. Maybe the VMM was placing the two modules at different addresses? Also not the case. At that
+                        point, I stopped blaming the poor VMM.
+                    </p>
+                    <p>
+                        Maybe it was a race condition. AHCI and FAT32 run independently, so perhaps one was writing to the memory
+                        while the other was reading it. To test this, I made FAT32 ask AHCI for some data and print what it saw
+                        immediately, then wait a full 5 seconds (using the PIT) and print the same address again. Both times, the
+                        output was identical.
+                    </p>
+                    <p>
+                        So it isn't a race condition either. What if the two modules can't agree on where they themselves are? How
+                        would I even test that, when the modules would be the ones reporting their own position? It feels a bit like
+                        Gödel's incompleteness theorem.
+                    </p>
+                    <p>
+                        For my sanity, the project is on hold. I will pick it back up after my board exams.
+                    </p>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="footer">
+            <span>Farix OS &middot; GNU AGPL v3</span>
+            <a href="https://farismuhd.dev/">farismuhd.dev</a>
+        </footer>
+    </body>
+</html>
