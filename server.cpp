@@ -269,16 +269,35 @@ std::string mime_for(const fs::path& path) {
     return "application/octet-stream";
 }
 
-crow::response serve_file(const fs::path& path, const std::string& mime) {
+crow::response serve_file(const crow::request& req, const fs::path& path, const std::string& mime) {
     if (!fs::is_regular_file(path))
         return serve_error(404);
 
+    const std::string accepted = req.get_header_value("Accept-Encoding");
+    fs::path chosen = path;
+    std::string encoding;
+
+    fs::path br = path.string() + ".br";
+    fs::path gz = path.string() + ".gz";
+
+    if (accepted.find("br") != std::string::npos && fs::is_regular_file(br)) {
+        chosen = br;
+        encoding = "br";
+    } else if (accepted.find("gzip") != std::string::npos && fs::is_regular_file(gz)) {
+        chosen = gz;
+        encoding = "gzip";
+    }
+
     crow::response res;
     res.set_static_file_info(
-        path.string(),
+        chosen.string(),
         mime.empty() ? mime_for(path) : mime
     );
     res.code = 200;
+
+    if (!encoding.empty())
+        res.set_header("Content-Encoding", encoding);
+    res.set_header("Vary", "Accept-Encoding");
 
     return res;
 }
@@ -304,7 +323,7 @@ int main(int argc, char* argv[]) {
         if (index.empty())
             return serve_error(404, base);
 
-        return serve_file(index);
+        return serve_file(req, index);
     });
 
     CROW_ROUTE(app, "/css/<path>")
@@ -317,7 +336,7 @@ int main(int argc, char* argv[]) {
         if (!is_safe_subpath(css_path))
             return serve_error(400, base);
 
-        return serve_file(base / "css" / css_path);
+        return serve_file(req, base / "css" / css_path);
     });
 
     CROW_ROUTE(app, "/js/<path>")
@@ -330,7 +349,7 @@ int main(int argc, char* argv[]) {
         if (!is_safe_subpath(js_path))
             return serve_error(400, base);
 
-        return serve_file(base / "js" / js_path);
+        return serve_file(req, base / "js" / js_path);
     });
 
     CROW_ROUTE(app, "/assets/<path>")
@@ -343,7 +362,7 @@ int main(int argc, char* argv[]) {
         if (!is_safe_subpath(asset_path))
             return serve_error(400, base);
 
-        return serve_file(base / "assets" / asset_path);
+        return serve_file(req, base / "assets" / asset_path);
     });
 
     CROW_ROUTE(app, "/favicon.ico")
@@ -355,11 +374,11 @@ int main(int argc, char* argv[]) {
 
         fs::path sub_icon = base / "assets" / "favicon.ico";
         if (fs::is_regular_file(sub_icon))
-            return serve_file(sub_icon);
+            return serve_file(req, sub_icon);
 
         fs::path global_icon = fs::path("assets") / "favicon.ico";
         if (fs::is_regular_file(global_icon))
-            return serve_file(global_icon);
+            return serve_file(req, global_icon);
 
         return serve_error(404, base);
     });
@@ -373,7 +392,7 @@ int main(int argc, char* argv[]) {
 
         fs::path sub_robots = base / "robots.txt";
         if (fs::is_regular_file(sub_robots))
-            return serve_file(sub_robots);
+            return serve_file(req, sub_robots);
 
         crow::response res("User-agent: *\nAllow: /\n");
         res.set_header("Content-Type", "text/plain; charset=utf-8");
@@ -391,17 +410,17 @@ int main(int argc, char* argv[]) {
         if (!fs::is_regular_file(sitemap))
             return serve_error(404, base);
 
-        return serve_file(sitemap);
+        return serve_file(req, sitemap);
     });
 
     CROW_ROUTE(app, "/llms.txt")
-    ([]() {
+    ([](const crow::request& req) {
         fs::path llms = "llms.txt";
 
         if (!fs::is_regular_file(llms))
             return serve_error(404);
 
-        return serve_file(llms);
+        return serve_file(req, llms);
     });
 
     CROW_ROUTE(app, "/<string>")
@@ -417,14 +436,14 @@ int main(int argc, char* argv[]) {
 
         fs::path literal_file = base / "pages" / requested;
         if (fs::is_regular_file(literal_file))
-            return serve_file(literal_file);
+            return serve_file(req, literal_file);
 
         fs::path requested_path(requested);
         if (requested_path.extension().empty()) {
             fs::path html_file = base / "pages" / (requested + ".html");
 
             if (fs::is_regular_file(html_file))
-                return serve_file(html_file);
+                return serve_file(req, html_file);
         }
 
         return serve_error(404, base);

@@ -244,7 +244,7 @@ static std::string git_file_rows(
     return rows;
 }
 
-static crow::response git_project(const std::string& project, const std::string& requested) {
+static crow::response git_project(const crow::request& req, const std::string& project, const std::string& requested) {
     if (!git_safe_project(project)) return serve_error(400);
     if (!git_safe_relative_path(requested)) return serve_error(403);
 
@@ -297,7 +297,7 @@ static crow::response git_project(const std::string& project, const std::string&
         std::string content((std::istreambuf_iterator<char>(file)),
                             std::istreambuf_iterator<char>());
 
-        if (content.find('\0') != std::string::npos) return serve_file(selected);
+        if (content.find('\0') != std::string::npos) return serve_file(req, selected);
 
         std::string view = git_render_template(
             "git/templates/file.html",
@@ -353,7 +353,7 @@ void git_main(App& app) {
     });
 
     CROW_ROUTE(app, "/repo/<path>")
-    ([](const std::string& requested) {
+    ([](const crow::request& req, const std::string& requested) {
         fs::path path(requested);
         if (path.empty()) return serve_error(404);
 
@@ -373,15 +373,16 @@ void git_main(App& app) {
         }
 
         return git_project(
+            req,
             project,
             remaining.empty() ? "" : remaining.generic_string()
         );
     });
 
     CROW_ROUTE(app, "/repo")
-    ([]() {
+    ([](const crow::request& req) {
         fs::path index = fs::path("git") / "index.html";
         if (!fs::is_regular_file(index)) return serve_error(404);
-        return serve_file(index);
+        return serve_file(req, index);
     });
 }
