@@ -355,3 +355,83 @@ html.is-mobile .code-block {
         padding-right: 14px;
     }
 }
+
+#navHint {
+    position: fixed;
+    left: 24px;
+    bottom: 24px;
+    z-index: 110;
+    width: max-content;
+    max-width: calc(100vw - 48px);
+    padding: 12px 48px 12px 16px;
+    background: #0a0a0c;
+    border: 1px solid #33333b;
+    border-radius: 2px;
+    color: #8a8a96;
+    font-size: 14px;
+    line-height: 1.5;
+    cursor: pointer;
+    animation: navHintIn 0.3s ease-out;
+}
+
+#navHint[hidden] {
+    display: none;
+}
+
+#navHint p > span {
+    display: block;
+}
+
+#navHint b {
+    color: #e6e6e6;
+    font-weight: normal;
+}
+
+.nav-hint-close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+    color: #555561;
+    font-family: inherit;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.nav-hint-close:hover,
+.nav-hint-close:focus-visible {
+    color: #ffffff;
+}
+
+html.is-mobile #navHint {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    width: auto;
+    max-width: none;
+}
+
+.nav-hint-mobile,
+html.is-mobile .nav-hint-desktop {
+    display: none;
+}
+
+html.is-mobile .nav-hint-mobile {
+    display: block;
+}
+
+@keyframes navHintIn {
+    from {
+        opacity: 0;
+        translate: 0 10px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}

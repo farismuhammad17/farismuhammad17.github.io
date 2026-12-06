@@ -18,6 +18,30 @@ let isPulseActive = false;
 
 const pages = document.querySelectorAll('.page');
 const currentAddrSpan = document.getElementById('current-addr');
+const SITE_NAME = 'Faris Muhammad';
+
+function hexOf(value) {
+    return '0x' + value.toString(16).padStart(2, '0').toUpperCase();
+}
+
+function urlFor(value) {
+    return value === 0 ? location.pathname + location.search : '#' + hexOf(value);
+}
+
+function pageFromHash() {
+    const match = /^#0x([0-9a-f]{1,2})$/i.exec(location.hash);
+    return match ? parseInt(match[1], 16) : 0;
+}
+
+function goToPage(value, push) {
+    accumulator = value;
+    if (push) history.pushState(null, '', urlFor(value));
+    triggerPulse();
+}
+
+function stepPage(delta) {
+    goToPage((accumulator + delta + 256) % 256, true);
+}
 
 const MOBILE_BREAKPOINT = (typeof MOBILE_MAX_WIDTH !== 'undefined') ? MOBILE_MAX_WIDTH : 1100;
 const MOBILE_HEADER_H = 116;
@@ -273,13 +297,34 @@ canvas.addEventListener('click', (e) => {
     const box = getButtonBoxes();
 
     if (inBox(box.dec, mouseX, mouseY)) {
-        accumulator = (accumulator - 1 + 256) % 256;
-        triggerPulse();
+        stepPage(-1);
     } else if (inBox(box.inc, mouseX, mouseY)) {
-        accumulator = (accumulator + 1) % 256;
-        triggerPulse();
+        stepPage(1);
     }
 });
+
+document.addEventListener('keydown', (e) => {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable]')) return;
+
+    if (e.key === 'ArrowLeft') {
+        stepPage(-1);
+    } else if (e.key === 'ArrowRight') {
+        stepPage(1);
+    } else {
+        return;
+    }
+    e.preventDefault();
+});
+
+window.addEventListener('popstate', () => goToPage(pageFromHash(), false));
+
+const navHint = document.getElementById('navHint');
+if (navHint) {
+    navHint.addEventListener('click', () => {
+        navHint.hidden = true;
+    });
+}
 
 // Hover (mouse only, so a tap on a phone never leaves a button stuck highlighted)
 canvas.addEventListener('pointermove', (e) => {
@@ -312,8 +357,20 @@ function triggerPulse() {
     }, 150);
 }
 
+function updateTitle(activeFound) {
+    if (accumulator === 0) {
+        document.title = SITE_NAME;
+        return;
+    }
+
+    const active = document.querySelector(`.page[data-page="${accumulator}"]`);
+    const heading = activeFound && active ? active.querySelector('h2') : null;
+    const name = heading ? heading.textContent.trim() : hexOf(accumulator);
+    document.title = `${name} · ${SITE_NAME}`;
+}
+
 function updateUIState() {
-    const hexVal = '0x' + accumulator.toString(16).padStart(2, '0').toUpperCase();
+    const hexVal = hexOf(accumulator);
 
     let activeFound = false;
     pages.forEach(page => {
@@ -336,6 +393,7 @@ function updateUIState() {
         }
     }
 
+    updateTitle(activeFound);
     render();
 }
 
@@ -592,5 +650,6 @@ function render() {
     ctx.restore();
 }
 
+accumulator = pageFromHash();
 resizeCanvas();
 updateUIState();

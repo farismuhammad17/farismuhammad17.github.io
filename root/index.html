@@ -172,8 +172,8 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
             <p>
                 Use the [+] and [-] buttons at the top to move between pages. The page number is an 8-bit value,
                 and the circuit beside it is a working 8-bit full adder, drawn in plain JavaScript on an HTML canvas.
-                You can also click individual bits to jump to a page, if you know binary. For the rest of the site,
-                open the sidebar.
+                You can also use the left and right arrow keys, and every page has its own link to share. For the
+                rest of the site, open the sidebar.
             </p>
 
             <img src="assets/site_pi.png" alt="Raspberry pi 3 server" />
@@ -466,6 +466,16 @@ Target: 54564a45566b30325645564a546b4a4551566454575535425755453950543039
             </div>
         </div>
     </aside>
+
+    <div id="navHint" role="status">
+        <button type="button" class="nav-hint-close" aria-label="Dismiss">&times;</button>
+        <p class="nav-hint-desktop">
+            <span>Use <b>[-]</b> (or <b>&larr;</b>) for the previous page,</span>
+            <span><b>[+]</b> (or <b>&rarr;</b>) for the next page,</span>
+            <span>and <b>&#9776;</b> for the rest of the site.</span>
+        </p>
+        <p class="nav-hint-mobile">Use <b>[-]</b> and <b>[+]</b> to change pages, and <b>&#9776;</b> for the rest of the site.</p>
+    </div>
 
     <script src="/js/main.js"></script>
     <script src="/js/sidebar.js"></script>
