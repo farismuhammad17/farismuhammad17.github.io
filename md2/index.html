@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<!--
+----------------------------------------------------------------
+Copyright (c) 2026 Faris Muhammad. All rights reserved.
+
+    Unauthorized copying, modification, distribution, or use of
+    this file, via any medium, is strictly prohibited without
+    prior written permission.
+
+- farismuhd.dev
+----------------------------------------------------------------
+-->
+
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Markdown2</title>
+        <meta name="description" content="Markdown2: a Markdown PDF editor with live, paginated preview, LaTeX maths, citations and cross-references.">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+        <link rel="preload" href="/assets/lmroman10-bold.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="stylesheet" href="/css/style.css">
+        <script src="/js/main.js" defer></script>
+    </head>
+    <body>
+        <header class="topbar">
+            <a href="https://farismuhd.dev/" class="brand">Faris Muhammad</a>
+            <a href="/">md2.farismuhd.dev</a>
+        </header>
+
+        <section class="sheet title-sheet">
+            <div class="running-head">
+                <span>Markdown2</span>
+                <span>Apache 2.0</span>
+            </div>
+
+            <div class="title-grid">
+                <div class="title-text">
+                    <p class="kicker">A Markdown PDF editor</p>
+                    <h1>Markdown2</h1>
+                    <p class="subtitle">Write in Markdown. Get a PDF.</p>
+                    <p class="byline">Faris Muhammad</p>
+
+                    <div class="actions">
+                        <a class="btn btn-primary" href="https://github.com/farismuhammad17/Markdown2" target="_blank" rel="noopener">Source Code</a>
+                        <a class="btn btn-ghost" href="#download">Download</a>
+                    </div>
+                </div>
+
+                <figure class="figure">
+                    <img src="/assets/demo.jpg" alt="Markdown2 with Markdown source on the left and the typeset, paginated preview on the right" width="1200" height="731">
+                    <figcaption><b>Figure 1:</b> The editor and its live preview.</figcaption>
+                </figure>
+            </div>
+
+            <div class="folio">1</div>
+        </section>
+
+        <main class="sheet">
+            <div class="running-head">
+                <span>Markdown2</span>
+                <span>Syntax</span>
+            </div>
+
+            <div class="prose">
+                <p>
+                    There is something quiet about a finished PDF. It doesn't scroll forever or rearrange itself
+                    for every screen; it holds still, the way a page in a book holds still. A proof, a derivation
+                    or a report, set in clean type with its margins and numbered sections, is a small promise: this
+                    is done, and this is what I meant. For centuries, that is how ideas have travelled, one fixed
+                    page passed from one mind to another.
+                </p>
+                <p>
+                    I wanted writing those pages to feel as light as thinking them. Markdown2 is my attempt: you
+                    write as plainly as a note to yourself, and a typeset page forms beside you as you go. The tool
+                    gets out of the way, so what's left is just the idea and the page it lives on.
+                </p>
+            </div>
+
+            <section class="section">
+                <h2><span class="num">1</span>Syntax</h2>
+
+                <table class="syntax">
+                    <thead>
+                        <tr>
+                            <th>Write</th>
+                            <th>Result</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="group">
+                            <th colspan="2"><b>Document headers --- ... ---</b></th>
+                        </tr>
+                        <tr>
+                            <td><code>title: On the Analytical Engine</code></td>
+                            <td>The title. Printed by <code>\maketitle</code>, available as <code>\title</code> in headers and footers, and saved in the PDF.</td>
+                        </tr>
+                        <tr>
+                            <td><code>subtitle: Notes by the Translator</code></td>
+                            <td>Printed under the title by <code>\maketitle</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><code>author: Ada Lovelace; Charles Babbage</code></td>
+                            <td>The authors, separated by <code>;</code>. Also saved in the PDF.</td>
+                        </tr>
+                        <tr>
+                            <td><code>affiliation: University of London</code></td>
+                            <td>Printed under the authors by <code>\maketitle</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><code>date: today</code></td>
+                            <td>The date. <code>today</code> fills in the current date.</td>
+                        </tr>
+                        <tr>
+                            <td><code>keywords: computing, engines</code></td>
+                            <td>Shown under the abstract and saved in the PDF, separated by commas.</td>
+                        </tr>
+                        <tr>
+                            <td><code>subject: History of computing</code></td>
+                            <td>Saved in the PDF's properties. Not printed.</td>
+                        </tr>
+                        <tr>
+                            <td><code>language: en-US</code></td>
+                            <td>Languaged used by spell checker.</td>
+                        </tr>
+                        <tr>
+                            <td><code>spellcheck: on</code></td>
+                            <td>Spell checker toggle.</td>
+                        </tr>
+                        <tr>
+                            <td><code>size: A4</code></td>
+                            <td>The paper size: <code>A3</code>, <code>A4</code>, <code>A5</code>, <code>B5</code>, <code>Letter</code> or <code>Legal</code>. Default <code>A4</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><code>orientation: portrait</code></td>
+                            <td><code>landscape</code> to turn page sideways.</td>
+                        </tr>
+                        <tr>
+                            <td><code>width: 210mm<br>height: 297mm</code></td>
+                            <td>A custom page size, in any CSS unit, instead of <code>size</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><code>margin-top: 20mm<br>margin-right: 20mm<br>margin-bottom: 20mm<br>margin-left: 20mm</code></td>
+                            <td>The four page margins. Default <code>20mm</code> each.</td>
+                        </tr>
+                        <tr>
+                            <td><code>border-width: 1px<br>border-color: #000000<br>border-style: solid</code></td>
+                            <td>A border around every page. Default <code>0px</code>, which means no border. The style can be any CSS border style, such as <code>dashed</code> or <code>double</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><code>background: #ffffff<br>color: #111111</code></td>
+                            <td>The page and text colours.</td>
+                        </tr>
+                        <tr>
+                            <td><code>font-family: "Computer Modern Serif", serif</code></td>
+                            <td>The typeface, written as in CSS. Default Computer Modern, the typeface of LaTeX.</td>
+                        </tr>
+                        <tr>
+                            <td><code>font-size: 10pt</code></td>
+                            <td>The body text size. Default <code>10pt</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><code>line-height: 1.5</code></td>
+                            <td>The spacing between lines. Default <code>1.5</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><code>text-align: left</code></td>
+                            <td>How paragraphs are aligned: <code>left</code>, <code>center</code>, <code>right</code> or <code>justify</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><code>header-left: <br>header-center: <br>header-right: <br>footer-left: <br>footer-center: <br>footer-right: <br></code></td>
+                            <td>Text on header and footer. Supports <code>\page</code> to be page number; <code>\title</code> for title.</td>
+                        </tr>
+                        <tr>
+                            <td><code>header-line: on<br>footer-line: on</code></td>
+                            <td>Draws a rule under the header or above the footer. Default <code>off</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><code>first-page-header: off<br>first-page-footer: off</code></td>
+                            <td>Hides the header or footer on the first page.</td>
+                        </tr>
+                        <tr>
+                            <td><code>first-page-number: 1</code></td>
+                            <td>The number of the first page. Default <code>1</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><code>number-sections: true</code></td>
+                            <td>Numbers the headings. <code>2</code> starts numbering at <code>##</code> headings, and <code>{-}</code> after a heading skips it. Default <code>false</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><code>number-figures: true<br>number-tables: true</code></td>
+                            <td>Numbers figures and tables. Default <code>true</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><code>number-equations: true</code></td>
+                            <td>Numbers every display equation, not just labelled ones. Default <code>false</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><code>figure-prefix: Figure<br>table-prefix: Table<br>equation-prefix: Equation<br>section-prefix: Section</code></td>
+                            <td>The words used for numbers and cross-references, so <code>@fig:photo</code> becomes Figure 1.</td>
+                        </tr>
+                        <tr>
+                            <td><code>toc-title: Contents</code></td>
+                            <td>The heading of the table of contents.</td>
+                        </tr>
+                        <tr>
+                            <td><code>toc-depth: 3</code></td>
+                            <td>The deepest heading level listed in the contents. Default <code>3</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><code>abstract-title: Abstract</code></td>
+                            <td>The heading of the abstract.</td>
+                        </tr>
+                        <tr>
+                            <td><code>citation-style: apa</code></td>
+                            <td><code>apa</code>, <code>ieee</code> or <code>harvard</code>. Default <code>apa</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><code>bibliography: refs.bib</code></td>
+                            <td>One or more <code>.bib</code> files, separated by commas, next to the document. A <code>::: bibliography</code> block works too.</td>
+                        </tr>
+                        <tr>
+                            <td><code>references-title: References</code></td>
+                            <td>The heading of the reference list.</td>
+                        </tr>
+                        <tr>
+                            <td><code>nocite: all</code></td>
+                            <td>Lists every bibliography entry, not just the cited ones.</td>
+                        </tr>
+                        <tr>
+                            <td><code>PAGE 2:<br>&nbsp;&nbsp;&nbsp;&nbsp;margin-top: 40mm<br>&nbsp;&nbsp;&nbsp;&nbsp;footer-center: Appendix</code></td>
+                            <td>Indented settings under <code>PAGE n:</code> apply to page n only.</td>
+                        </tr>
+                        <tr>
+                            <td><code>\R: \mathbb{R}<br>\norm: \left\lVert #1 \right\rVert</code></td>
+                            <td>Defines a maths command for this document. <code>#1</code>, <code>#2</code> and so on are its arguments.</td>
+                        </tr>
+                        <tr class="group">
+                            <th colspan="2">Syntax -. . ...</th>
+                        </tr>
+                        <tr>
+                            <td><code>\maketitle</code></td>
+                            <td>A title block from the <code>title</code>, <code>subtitle</code>, <code>author</code>, <code>affiliation</code> and <code>date</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><code>::: abstract<br>...<br>:::</code></td>
+                            <td>An abstract, followed by the <code>keywords</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><code>\toc</code></td>
+                            <td>A table of contents with page numbers.</td>
+                        </tr>
+                        <tr>
+                            <td><code>\newpage</code></td>
+                            <td>Starts a new page.</td>
+                        </tr>
+                        <tr>
+                            <td><code>::: columns 2 1<br>Left<br>+++<br>Right<br>:::</code></td>
+                            <td>Columns, separated by <code>+++</code>. The numbers set the width ratio.</td>
+                        </tr>
+                        <tr>
+                            <td><code>::: center<br>...<br>:::</code></td>
+                            <td>Centres everything inside. Also right and justify.</td>
+                        </tr>
+                        <tr>
+                            <td><code>---<br>***<br>___</code></td>
+                            <td>Alone, draws a horizontal rule.</td>
+                        </tr>
+                        <tr>
+                            <td><code># Heading 1<br>## Heading 2<br>### Heading 3<br>#### Heading 4<br>##### Heading 5<br>###### Heading 6</code></td>
+                            <td>Left headings.</td>
+                        </tr>
+                        <tr>
+                            <td><code>C# Heading 1<br>R# Heading 1</code></td>
+                            <td>Center and right heading, works with any heading.</td>
+                        </tr>
+                        <tr>
+                            <td><code># Heading 1 {#sec:heading}</code></td>
+                            <td>Assign section ID.</td>
+                        </tr>
+                        <tr>
+                            <td><code># Heading 1 {-}</code></td>
+                            <td>Leave heading from section numbering.</td>
+                        </tr>
+                        <tr>
+                            <td><code>**bold**</code></td>
+                            <td>Sets text within to bold.</td>
+                        </tr>
+                        <tr>
+                            <td><code>*italic*</code></td>
+                            <td>Sets text within to italic.</td>
+                        </tr>
+                        <tr>
+                            <td><code>__underline__</code></td>
+                            <td>Sets text within underlined.</td>
+                        </tr>
+                        <tr>
+                            <td><code>~~strike~~</code></td>
+                            <td>Strike-through the text within.</td>
+                        </tr>
+                        <tr>
+                            <td><code>==highlight==</code></td>
+                            <td>Highlight the text within.</td>
+                        </tr>
+                        <tr>
+                            <td><code>`code`</code></td>
+                            <td>Inline code.</td>
+                        </tr>
+                        <tr>
+                            <td><code>H~2~O</code></td>
+                            <td>Subscript.</td>
+                        </tr>
+                        <tr>
+                            <td><code>x^2</code></td>
+                            <td>Superscript.</td>
+                        </tr>
+                        <tr>
+                            <td><code>A line\</code></td>
+                            <td>Backslash at the end of a line forces a line break.</td>
+                        </tr>
+                        <tr>
+                            <td><code>\*</code></td>
+                            <td>Escape sequence for actually using a syntax character.</td>
+                        </tr>
+                        <tr>
+                            <td><code>[text](https://example.com)</code></td>
+                            <td>Can also be a section instead of a link.</td>
+                        </tr>
+                        <tr>
+                            <td><code><https://example.com></code></td>
+                            <td>Address as a link.</td>
+                        </tr>
+                        <tr>
+                            <td><code>* Bulletin<br>+ Bulletin</code></td>
+                            <td>Bullet points.</td>
+                        </tr>
+                        <tr>
+                            <td><code>1. Numbering<br> 2. Numbering</code></td>
+                            <td>Numbered points.</td>
+                        </tr>
+                        <tr>
+                            <td><code>> Quote</code></td>
+                            <td>Single line quoatation.</td>
+                        </tr>
+                        <tr>
+                            <td><code>> > Quote</code></td>
+                            <td>Nested quoatation.</td>
+                        </tr>
+                        <tr>
+                            <td><code>![alt](path/to/image.png)<br>C![alt](path/to/image.png)<br>C![Alt text](images/photo.png "Caption"){width=50% #fig:photo}</code></td>
+                            <td>
+                                Image. Can be aligned with 'C' and 'R'. You can also drag and drop a picture into the editor.
+                                Options in the braces: width, height, align, caption, and #fig:name to label it. Images with
+                                a caption or label are numbered ("Figure 1: ...").
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><code>| Left | Centre | Right |<br>|:-----|:------:|------:|<br>| a    | b      | c     |<br>: Caption {#tbl:results style="grid striped"}</code></td>
+                            <td>
+                                The colons in the divider row set each column's alignment. The optional : Caption line
+                                underneath adds a numbered caption; #tbl:name labels the table, and style= can be grid,
+                                striped or both. Write \| for a literal pipe; maths in cells may contain |.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><code>```language<br>Code<br>```</code></td>
+                            <td>Multi-line code block.</td>
+                        </tr>
+                        <tr>
+                            <td><code>::: note<br>...<br>:::</code></td>
+                            <td>Callout box. Also tip, warning and important. Text after the name becomes its title.</td>
+                        </tr>
+                        <tr>
+                            <td><code>$E = mc ^ 2$<br>$$...$$<br>$$...$$ {#eq:name}<br>$$...$$ {-}</code></td>
+                            <td>Inline maths. Can be named or unnumbered.</td>
+                        </tr>
+                        <tr>
+                            <td><code>\begin{equation}<br>...<br>\end{equation}</code></td>
+                            <td>
+                                Numbered equation (also align, gather, multline, flalign, alignat).
+                                Starred (eg. <code>align*</code>) is unnumbered.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><code>\nonumber<br>\notag</code></td>
+                            <td>Removes the number.</td>
+                        </tr>
+                        <tr>
+                            <td><code>\tag{A}</code></td>
+                            <td>Custom tag.</td>
+                        </tr>
+                        <tr>
+                            <td><code>::: chart bar<br>title: Results<br>labels: Q1, Q2, Q3<br>Revenue: 12, 19, 14<br>:::</code></td>
+                            <td>Chart. Can be bar, line, area, pie or donut. Every line that is not an option is a data series.</td>
+                        </tr>
+                        <tr>
+                            <td><code>::: plot<br>x: -2pi, 2pi<br>f(x) = sin(x)<br>:::</code></td>
+                            <td>Function plot. Several functions can go in one plot.</td>
+                        </tr>
+                        <tr>
+                            <td><code>@eq:name<br>@fig:name<br>@tbl:name<br>@sec:name</code></td>
+                            <td>Cross-reference to a label, e.g. "Figure 1".</td>
+                        </tr>
+                        <tr>
+                            <td><code>-@fig:name</code></td>
+                            <td>Just the number, without the word.</td>
+                        </tr>
+                        <tr>
+                            <td><code>\eqref{eq:name}</code></td>
+                            <td>Equation number in brackets, as in LaTeX.</td>
+                        </tr>
+                        <tr>
+                            <td><code>A sentence.^[The note.]</code></td>
+                            <td>Footnote at the bottom of the page.</td>
+                        </tr>
+                        <tr>
+                            <td><code>A sentence.[^name]<br>[^name]: The note.</code></td>
+                            <td>Named footnote. The definition can go anywhere in the document.</td>
+                        </tr>
+                        <tr>
+                            <td><code>::: bibliography<br>@article{smith2020,<br>&nbsp;&nbsp;&nbsp;&nbsp;author = {Smith, J.},<br>&nbsp;&nbsp;&nbsp;&nbsp;title = {A Paper},<br>&nbsp;&nbsp;&nbsp;&nbsp;year = {2020}<br>}<br>:::</code></td>
+                            <td>BibTeX references, kept inside the document. Usually goes at the end.</td>
+                        </tr>
+                        <tr>
+                            <td><code>[@smith2020]</code></td>
+                            <td>Citation, e.g. "(Smith, 2020)".</td>
+                        </tr>
+                        <tr>
+                            <td><code>[@smith2020; @jones2021]</code></td>
+                            <td>Several citations together.</td>
+                        </tr>
+                        <tr>
+                            <td><code>[@smith2020, p. 12]</code></td>
+                            <td>Citation with a page.</td>
+                        </tr>
+                        <tr>
+                            <td><code>@smith2020</code></td>
+                            <td>Citation inside the sentence, e.g. "Smith (2020)".</td>
+                        </tr>
+                        <tr>
+                            <td><code>\cite{smith2020}</code></td>
+                            <td>LaTeX-style citation.</td>
+                        </tr>
+                        <tr>
+                            <td><code>\references</code></td>
+                            <td>Where the reference list goes. Without it, the list goes at the end.</td>
+                        </tr>
+                        <tr class="group">
+                            <th colspan="2">Keyboard shortcuts</th>
+                        </tr>
+                        <tr>
+                            <td><code>Ctrl+N</code></td>
+                            <td>New document.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Ctrl+O</code></td>
+                            <td>Open a document.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Ctrl+S</code></td>
+                            <td>Save.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Ctrl+Shift+S</code></td>
+                            <td>Save as.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Ctrl+P</code></td>
+                            <td>Print.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Ctrl+E</code></td>
+                            <td>Export as PDF.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Ctrl+Shift+E</code></td>
+                            <td>Export as HTML.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Ctrl+Z</code></td>
+                            <td>Undo.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Ctrl+Y</code></td>
+                            <td>Redo.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Ctrl+F</code></td>
+                            <td>Find.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Ctrl+H</code></td>
+                            <td>Find and replace.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Ctrl+M</code></td>
+                            <td>Insert inline maths.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Ctrl+Shift+M</code></td>
+                            <td>Insert an equation.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Ctrl+Shift+C</code></td>
+                            <td>Insert a citation.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Ctrl+Shift+R</code></td>
+                            <td>Insert a cross-reference.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Ctrl+Shift+F</code></td>
+                            <td>Insert a footnote.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Ctrl+Enter</code></td>
+                            <td>Insert a page break.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Ctrl+.</code></td>
+                            <td>Spelling suggestions for the word under the cursor.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Ctrl+Shift+G</code></td>
+                            <td>Check grammar with LanguageTool.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Ctrl+=<br>Ctrl+-</code></td>
+                            <td>Zoom the preview in and out. Ctrl and the scroll wheel works too.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Ctrl+0</code></td>
+                            <td>Actual size.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Ctrl+Alt+0</code></td>
+                            <td>Fit the page to the width.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Ctrl+\</code></td>
+                            <td>Show or hide the editor.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Alt+Z</code></td>
+                            <td>Toggle word wrap.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="table-caption"><b>Table 1:</b> Every document header and a selection of the syntax. On macOS, use Cmd instead of Ctrl. The full guide is in the app under Help &rsaquo; Syntax Guide.</p>
+            </section>
+
+            <div class="folio">2</div>
+        </main>
+
+        <section class="sheet download-sheet" id="download">
+            <div class="running-head">
+                <span>Markdown2</span>
+                <span>Download</span>
+            </div>
+
+            <h2><span class="num">2</span>Download</h2>
+            <p class="lead">Once installed, Markdown2 automatically keeps itself up to date.</p>
+
+            <div class="platforms">
+                <article class="platform" data-os="windows">
+                    <p class="detected">Your system</p>
+                    <h3>Windows</h3>
+                    <dl>
+                        <dt>File</dt><dd>Installer (.exe)</dd>
+                        <dt>For</dt><dd>Windows 10 and 11, x64 and ARM64</dd>
+                    </dl>
+                    <a class="btn btn-primary" href="https://github.com/farismuhammad17/Markdown2/releases/latest">Download</a>
+                </article>
+
+                <article class="platform" data-os="mac">
+                    <p class="detected">Your system</p>
+                    <h3>macOS</h3>
+                    <dl>
+                        <dt>File</dt><dd>Disk image (.dmg)</dd>
+                        <dt>For</dt><dd>Apple Silicon (M1 and later)</dd>
+                    </dl>
+                    <a class="btn btn-primary" href="https://github.com/farismuhammad17/Markdown2/releases/latest">Download</a>
+                </article>
+
+                <article class="platform" data-os="linux">
+                    <p class="detected">Your system</p>
+                    <h3>Linux</h3>
+                    <dl>
+                        <dt>File</dt><dd>AppImage</dd>
+                        <dt>For</dt><dd>x86-64 distributions</dd>
+                    </dl>
+                    <a class="btn btn-primary" href="https://github.com/farismuhammad17/Markdown2/releases/latest">Download</a>
+                </article>
+            </div>
+
+            <p class="note">
+                All releases and checksums are on <a href="https://github.com/farismuhammad17/Markdown2/releases" target="_blank" rel="noopener">GitHub</a>.
+                Markdown2 is open source under the Apache 2.0 licence.
+            </p>
+
+            <div class="folio">3</div>
+        </section>
+
+        <footer class="footer">
+            <span>Markdown2 &middot; Apache 2.0</span>
+            <a href="https://farismuhd.dev/">farismuhd.dev</a>
+        </footer>
+    </body>
+</html>
