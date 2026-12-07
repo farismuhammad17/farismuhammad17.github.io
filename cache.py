@@ -28,6 +28,7 @@ def main() -> None:
         f"https://archive.{DOMAIN}/",
         f"https://notes.{DOMAIN}/",
         f"https://farix.{DOMAIN}/",
+        f"https://md2.{DOMAIN}/",
     ]
 
     for page in list(found):
@@ -68,6 +69,36 @@ def main() -> None:
         for path in git_css.glob("*.css"):
             rel = quote(path.relative_to(git_css).as_posix())
             found.append(f"https://git.{DOMAIN}/css/{rel}")
+
+    # Farix
+    farix_css = Path("farix/css")
+    if farix_css.exists():
+        for path in farix_css.glob("*.css"):
+            rel = quote(path.relative_to(farix_css).as_posix())
+            found.append(f"https://farix.{DOMAIN}/css/{rel}")
+    farix_assets = Path("farix/assets")
+    if farix_assets.exists():
+        for path in farix_assets.glob("*.jpg"):
+            rel = quote(path.relative_to(farix_assets).as_posix())
+            found.append(f"https://farix.{DOMAIN}/assets/{rel}")
+
+    # MD2
+    md2_css = Path("md2/css")
+    if md2_css.exists():
+        for path in md2_css.glob("*.css"):
+            rel = quote(path.relative_to(md2_css).as_posix())
+            found.append(f"https://md2.{DOMAIN}/css/{rel}")
+            md2_css = Path("md2/css")
+    md2_js = Path("md2/js")
+    if md2_js.exists():
+        for path in md2_js.glob("*.js"):
+            rel = quote(path.relative_to(md2_js).as_posix())
+            found.append(f"https://md2.{DOMAIN}/js/{rel}")
+    md2_assets = Path("md2/assets")
+    if md2_assets.exists():
+        for path in md2_assets.glob("*"):
+            rel = quote(path.relative_to(md2_assets).as_posix())
+            found.append(f"https://md2.{DOMAIN}/assets/{rel}")
 
     # Archives
     archive_pdfs = Path("archive/pages")
