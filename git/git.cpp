@@ -11,16 +11,30 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
 */
 
 #include <algorithm>
+#include <cctype>
+#include <chrono>
+#include <cstdlib>
 #include <filesystem>
 #include <fstream>
+#include <map>
+#include <memory>
+#include <mutex>
 #include <sstream>
 #include <string>
+#include <unordered_map>
 #include <utility>
 #include <vector>
+
+#include <fcntl.h>
+#include <spawn.h>
+#include <sys/wait.h>
+#include <unistd.h>
 
 #include "farismuhd.h"
 
 namespace fs = std::filesystem;
+
+extern char** environ;
 
 using Replacements = std::vector<std::pair<std::string, std::string>>;
 
@@ -116,19 +130,6 @@ static bool git_safe_relative_path(const std::string& path) {
     return true;
 }
 
-static fs::path git_find_readme(const fs::path& directory) {
-    static const fs::path names[] = {
-        "README.md", "README.MD", "readme.md", "README", "readme", "README.txt"
-    };
-
-    for (const fs::path& name : names) {
-        fs::path candidate = directory / name;
-        if (fs::is_regular_file(candidate)) return candidate;
-    }
-
-    return {};
-}
-
 static std::string git_project_name(const std::string& project) {
     if (project.size() > 4 && project.compare(project.size() - 4, 4, ".git") == 0)
         return project.substr(0, project.size() - 4);
@@ -187,25 +188,192 @@ static std::string git_build_breadcrumb(
     return result;
 }
 
+struct GitRepo {
+    std::string name;
+    std::string owner;
+    std::string repo;
+    std::string branch;
+};
+
+struct GitEntry {
+    bool is_dir;
+    long size;
+};
+
+struct GitTree {
+    std::map<std::string, GitEntry> entries;
+    std::chrono::steady_clock::time_point fetched;
+};
+
+static constexpr auto GIT_TREE_TTL = std::chrono::minutes(10);
+static constexpr long GIT_MAX_VIEW_SIZE = 2 * 1024 * 1024;
+
+static bool git_find_repo(const std::string& name, GitRepo& found) {
+    if (name.empty() || name.size() > 100 || name == "." || name == "..") return false;
+
+    for (unsigned char c : name)
+        if (!std::isalnum(c) && c != '-' && c != '_' && c != '.') return false;
+
+    found = {name, GITHUB_USERNAME, name, "HEAD"};
+    return true;
+}
+
+static bool git_fetch(const std::string& url, std::string& body, bool api) {
+    std::vector<std::string> args = {
+        "curl", "-s", "-L", "--fail", "--compressed",
+        "--max-time", "15", "--max-filesize", "50000000",
+        "-A", "farismuhd.dev"
+    };
+
+    if (api) {
+        args.push_back("-H");
+        args.push_back("Accept: application/vnd.github+json");
+
+        const char* token = std::getenv("GITHUB_TOKEN");
+        if (token && *token) {
+            args.push_back("-H");
+            args.push_back(std::string("Authorization: Bearer ") + token);
+        }
+    }
+
+    args.push_back(url);
+
+    std::vector<char*> argv;
+    for (std::string& arg : args) argv.push_back(arg.data());
+    argv.push_back(nullptr);
+
+    int pipe_fds[2];
+    if (pipe(pipe_fds) != 0) return false;
+
+    posix_spawn_file_actions_t actions;
+    posix_spawn_file_actions_init(&actions);
+    posix_spawn_file_actions_adddup2(&actions, pipe_fds[1], STDOUT_FILENO);
+    posix_spawn_file_actions_addclose(&actions, pipe_fds[0]);
+    posix_spawn_file_actions_addclose(&actions, pipe_fds[1]);
+    posix_spawn_file_actions_addopen(&actions, STDERR_FILENO, "/dev/null", O_WRONLY, 0);
+
+    pid_t pid;
+    int spawned = posix_spawnp(&pid, "curl", &actions, nullptr, argv.data(), environ);
+    posix_spawn_file_actions_destroy(&actions);
+    close(pipe_fds[1]);
+
+    if (spawned != 0) {
+        close(pipe_fds[0]);
+        return false;
+    }
+
+    body.clear();
+    char buffer[65536];
+    ssize_t count;
+    while ((count = read(pipe_fds[0], buffer, sizeof(buffer))) > 0)
+        body.append(buffer, static_cast<std::size_t>(count));
+    close(pipe_fds[0]);
+
+    int status = 0;
+    waitpid(pid, &status, 0);
+    return WIFEXITED(status) && WEXITSTATUS(status) == 0;
+}
+
+static std::string git_raw_url(const GitRepo& repo, const std::string& path) {
+    return "https://raw.githubusercontent.com/" + repo.owner + "/" + repo.repo + "/" +
+           git_url_escape(repo.branch) + "/" + git_url_escape(path);
+}
+
+static std::shared_ptr<const GitTree> git_load_tree(const GitRepo& repo) {
+    static std::mutex mutex;
+    static std::unordered_map<std::string, std::shared_ptr<const GitTree>> cache;
+    static std::unordered_map<std::string, std::chrono::steady_clock::time_point> misses;
+
+    const std::string key = repo.owner + "/" + repo.repo + "@" + repo.branch;
+    std::shared_ptr<const GitTree> cached;
+
+    {
+        std::lock_guard<std::mutex> lock(mutex);
+        auto it = cache.find(key);
+        if (it != cache.end()) cached = it->second;
+    }
+
+    if (cached && std::chrono::steady_clock::now() - cached->fetched < GIT_TREE_TTL) return cached;
+
+    {
+        std::lock_guard<std::mutex> lock(mutex);
+        auto miss = misses.find(key);
+        if (!cached && miss != misses.end() && std::chrono::steady_clock::now() - miss->second < GIT_TREE_TTL)
+            return nullptr;
+    }
+
+    std::string body;
+    std::string url = "https://api.github.com/repos/" + repo.owner + "/" + repo.repo +
+                      "/git/trees/" + git_url_escape(repo.branch) + "?recursive=1";
+    crow::json::rvalue json;
+    if (git_fetch(url, body, true)) json = crow::json::load(body);
+
+    if (!json || !json.has("tree")) {
+        std::lock_guard<std::mutex> lock(mutex);
+        if (misses.size() > 1000) misses.clear();
+        if (!cached) misses[key] = std::chrono::steady_clock::now();
+        return cached;
+    }
+
+    auto tree = std::make_shared<GitTree>();
+    tree->fetched = std::chrono::steady_clock::now();
+
+    for (const crow::json::rvalue& item : json["tree"]) {
+        if (!item.has("path") || !item.has("type")) continue;
+
+        std::string type = item["type"].s();
+        if (type != "blob" && type != "tree") continue;
+
+        long size = item.has("size") ? static_cast<long>(item["size"].i()) : 0;
+        tree->entries[item["path"].s()] = {type == "tree", size};
+    }
+
+    std::lock_guard<std::mutex> lock(mutex);
+    cache[key] = tree;
+    return tree;
+}
+
+static std::vector<std::pair<std::string, GitEntry>> git_children(
+    const GitTree& tree,
+    const std::string& directory
+) {
+    std::vector<std::pair<std::string, GitEntry>> children;
+    const std::string prefix = directory.empty() ? "" : directory + "/";
+
+    for (auto it = tree.entries.lower_bound(prefix); it != tree.entries.end(); ++it) {
+        if (it->first.compare(0, prefix.size(), prefix) != 0) break;
+
+        std::string name = it->first.substr(prefix.size());
+        if (name.empty() || name.find('/') != std::string::npos || name[0] == '.') continue;
+
+        children.emplace_back(name, it->second);
+    }
+
+    std::sort(children.begin(), children.end(), [](const auto& a, const auto& b) {
+        if (a.second.is_dir != b.second.is_dir) return a.second.is_dir;
+        return a.first < b.first;
+    });
+
+    return children;
+}
+
+static std::string git_find_readme(const std::vector<std::pair<std::string, GitEntry>>& children) {
+    static const std::string names[] = {
+        "README.md", "README.MD", "readme.md", "README", "readme", "README.txt"
+    };
+
+    for (const std::string& name : names)
+        for (const auto& [child, entry] : children)
+            if (!entry.is_dir && child == name) return name;
+
+    return "";
+}
+
 static std::string git_file_rows(
-    const fs::path& directory,
+    const std::vector<std::pair<std::string, GitEntry>>& children,
     const std::string& project,
     const std::string& relative_directory
 ) {
-    std::vector<fs::directory_entry> entries;
-
-    for (const fs::directory_entry& entry : fs::directory_iterator(directory)) {
-        std::string name = entry.path().filename().string();
-        if (name.empty() || name[0] == '.') continue;
-        entries.push_back(entry);
-    }
-
-    std::sort(entries.begin(), entries.end(),
-              [](const fs::directory_entry& a, const fs::directory_entry& b) {
-                  if (a.is_directory() != b.is_directory()) return a.is_directory();
-                  return a.path().filename().string() < b.path().filename().string();
-              });
-
     std::string row_template = git_read_file("git/templates/file-row.html");
     std::string base = "/repo/" + git_url_escape(project);
     std::string rows;
@@ -222,7 +390,6 @@ static std::string git_file_rows(
 
     if (!relative_directory.empty()) {
         fs::path parent = fs::path(relative_directory).parent_path();
-        if (parent == ".") parent.clear();
 
         std::string href = base;
         if (!parent.empty()) href += "/" + git_url_escape(parent.generic_string());
@@ -230,88 +397,94 @@ static std::string git_file_rows(
         add_row("folder-icon", href, "..", "Parent directory");
     }
 
-    for (const fs::directory_entry& entry : entries) {
-        std::string name = entry.path().filename().string();
+    for (const auto& [name, entry] : children) {
         std::string relative_name = relative_directory.empty() ? name : relative_directory + "/" + name;
-        bool is_dir = entry.is_directory();
 
-        add_row(is_dir ? "folder-icon" : "document-icon",
+        add_row(entry.is_dir ? "folder-icon" : "document-icon",
                 base + "/" + git_url_escape(relative_name),
                 git_html_escape(name),
-                is_dir ? "Directory" : "File");
+                entry.is_dir ? "Directory" : "File");
     }
 
     return rows;
 }
 
-static crow::response git_project(const crow::request& req, const std::string& project, const std::string& requested) {
+static crow::response git_redirect(const std::string& location, int code = 302) {
+    crow::response res(code);
+    res.set_header("Location", location);
+    return res;
+}
+
+static crow::response git_project(const std::string& project, const std::string& requested) {
     if (!git_safe_project(project)) return serve_error(400);
     if (!git_safe_relative_path(requested)) return serve_error(403);
 
-    fs::path project_root = fs::weakly_canonical("git/projects") / project;
-    if (!fs::is_directory(project_root)) return serve_error(404);
+    GitRepo repo;
+    if (!git_find_repo(project, repo)) return serve_error(404);
 
-    std::error_code ec;
-    fs::path selected = fs::weakly_canonical(
-        requested.empty() ? project_root : project_root / fs::path(requested), ec);
-    if (ec) return serve_error(404);
+    std::string relative = fs::path(requested).lexically_normal().generic_string();
+    while (!relative.empty() && relative.back() == '/') relative.pop_back();
+    if (relative == ".") relative.clear();
 
-    fs::path relative = fs::relative(selected, project_root, ec);
-    if (ec ||
-        relative.is_absolute() ||
-        relative == ".." ||
-        relative.generic_string().rfind("../", 0) == 0)
-        return serve_error(403);
+    std::shared_ptr<const GitTree> tree = git_load_tree(repo);
+    if (!tree) return serve_error(404);
+
+    auto found = tree->entries.find(relative);
+    bool is_dir = relative.empty() || (found != tree->entries.end() && found->second.is_dir);
+    if (!is_dir && found == tree->entries.end()) return serve_error(404);
 
     std::string page = git_read_file("git/project.html");
     if (page.empty()) return serve_error(404);
 
-    if (fs::is_directory(selected)) {
-        fs::path relative_directory = relative.generic_string() == "." ? fs::path() : relative;
-        std::string rows = git_file_rows(selected, project, relative_directory.generic_string());
+    if (is_dir) {
+        auto children = git_children(*tree, relative);
+        std::string rows = git_file_rows(children, repo.name, relative);
 
         std::string readme_html;
-        fs::path readme = git_find_readme(selected);
+        std::string readme = git_find_readme(children);
+        std::string readme_text;
 
-        if (!readme.empty()) {
+        if (!readme.empty() &&
+            git_fetch(git_raw_url(repo, relative.empty() ? readme : relative + "/" + readme), readme_text, false)) {
             readme_html = git_render_template(
                 "git/templates/readme.html",
-                {{"{{README_CONTENT}}", git_html_escape(git_read_file(readme))}});
+                {{"{{README_CONTENT}}", git_html_escape(readme_text)}});
         }
 
         std::string view = git_render_template(
             "git/templates/directory.html",
             {{"{{FILE_ROWS}}", rows}, {"{{README_HTML}}", readme_html}});
 
-        git_replace_all(page, "{{PROJECT_NAME}}", git_html_escape(project));
-        git_replace_all(page, "{{BREADCRUMB}}", git_build_breadcrumb(project, relative_directory, false));
+        git_replace_all(page, "{{PROJECT_NAME}}", git_html_escape(repo.name));
+        git_replace_all(page, "{{BREADCRUMB}}", git_build_breadcrumb(repo.name, fs::path(relative), false));
         git_replace_all(page, "{{VIEW_HTML}}", view);
 
         return git_html_response(page);
     }
 
-    if (fs::is_regular_file(selected)) {
-        std::ifstream file(selected, std::ios::binary);
-        if (!file) return serve_error(404);
+    std::string raw_url = git_raw_url(repo, relative);
+    if (found->second.size > GIT_MAX_VIEW_SIZE) return git_redirect(raw_url);
 
-        std::string content((std::istreambuf_iterator<char>(file)),
-                            std::istreambuf_iterator<char>());
+    std::string content;
+    if (!git_fetch(raw_url, content, false)) return serve_error(502);
 
-        if (content.find('\0') != std::string::npos) return serve_file(req, selected);
-
-        std::string view = git_render_template(
-            "git/templates/file.html",
-            {{"{{FILENAME}}", git_html_escape(relative.filename().string())},
-             {"{{FILE_CONTENT}}", git_html_escape(content)}});
-
-        git_replace_all(page, "{{PROJECT_NAME}}", git_html_escape(project));
-        git_replace_all(page, "{{BREADCRUMB}}", git_build_breadcrumb(project, relative, true));
-        git_replace_all(page, "{{VIEW_HTML}}", view);
-
-        return git_html_response(page);
+    if (content.find('\0') != std::string::npos) {
+        crow::response res(content);
+        res.code = 200;
+        res.set_header("Content-Type", mime_for(fs::path(relative)));
+        return res;
     }
 
-    return serve_error(404);
+    std::string view = git_render_template(
+        "git/templates/file.html",
+        {{"{{FILENAME}}", git_html_escape(fs::path(relative).filename().string())},
+         {"{{FILE_CONTENT}}", git_html_escape(content)}});
+
+    git_replace_all(page, "{{PROJECT_NAME}}", git_html_escape(repo.name));
+    git_replace_all(page, "{{BREADCRUMB}}", git_build_breadcrumb(repo.name, fs::path(relative), true));
+    git_replace_all(page, "{{VIEW_HTML}}", view);
+
+    return git_html_response(page);
 }
 
 static crow::response redirect_to_github(
@@ -353,7 +526,7 @@ void git_main(App& app) {
     });
 
     CROW_ROUTE(app, "/repo/<path>")
-    ([](const crow::request& req, const std::string& requested) {
+    ([](const std::string& requested) {
         fs::path path(requested);
         if (path.empty()) return serve_error(404);
 
@@ -373,7 +546,6 @@ void git_main(App& app) {
         }
 
         return git_project(
-            req,
             project,
             remaining.empty() ? "" : remaining.generic_string()
         );

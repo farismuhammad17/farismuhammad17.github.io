@@ -1,9 +1,12 @@
+import json
+import re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 DOMAIN = "farismuhd.dev"
+GITHUB_USERNAME = "farismuhammad17"
 
 def warm_url(url: str) -> None:
     req = Request(
@@ -57,13 +60,20 @@ def main() -> None:
             found.append(f"https://{DOMAIN}/js/{rel}")
 
     # Repositories
-    git_projects = Path("git/projects")
-    if git_projects.exists():
-        for path in git_projects.rglob("*"):
-            if ".git" in path.parts:
+    git_index = Path("git/index.html")
+    if git_index.exists():
+        for name in dict.fromkeys(re.findall(r'href="/repo/([^"/]+)"', git_index.read_text())):
+            found.append(f"https://git.{DOMAIN}/repo/{quote(name)}")
+            api = f"https://api.github.com/repos/{GITHUB_USERNAME}/{quote(name)}/git/trees/HEAD?recursive=1"
+            try:
+                with urlopen(Request(api, headers={"User-Agent": "CacheWarmer/1.0"}), timeout=15) as res:
+                    tree = json.load(res)["tree"]
+            except Exception as err:
+                print(f"[ERR] {api} -> {err}")
                 continue
-            rel = quote(path.relative_to(git_projects).as_posix())
-            found.append(f"https://git.{DOMAIN}/repo/{rel}")
+            for item in tree:
+                if item["type"] in ("blob", "tree") and not any(part.startswith(".") for part in item["path"].split("/")):
+                    found.append(f"https://git.{DOMAIN}/repo/{quote(name)}/{quote(item['path'])}")
     git_css = Path("git/css")
     if git_css.exists():
         for path in git_css.glob("*.css"):
