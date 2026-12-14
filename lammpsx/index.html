@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<!--
+----------------------------------------------------------------
+Copyright (c) 2026 Faris Muhammad. All rights reserved.
+
+    Unauthorized copying, modification, distribution, or use of
+    this file, via any medium, is strictly prohibited without
+    prior written permission.
+
+- farismuhd.dev
+----------------------------------------------------------------
+-->
+
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>lammpsx</title>
+        <meta name="description" content="lammpsx: the fastest LAMMPS dump reader. A C core with an MDAnalysis-style API, exact to the bit.">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="/css/style.css">
+        <script src="/js/molecules.js" defer></script>
+        <script src="/js/main.js" defer></script>
+    </head>
+    <body>
+        <canvas id="molecules" aria-hidden="true"></canvas>
+
+        <header class="topbar">
+            <a href="https://farismuhd.dev/" class="brand">Faris Muhammad</a>
+            <a href="/">lammpsx.farismuhd.dev</a>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="hero-text">
+                    <p class="kicker">LAMMPS dump reader for Python</p>
+                    <h1>lammps<span>x</span></h1>
+                    <p class="tagline">The fastest LAMMPS dump reader we've benchmarked. A C core and a Python API similar to MDAnalysis, and output that matches to the bit.</p>
+
+                    <div class="install">
+                        <div class="install-tabs" role="tablist">
+                            <button class="active" data-cmd="pip install lammpsx" role="tab">pip</button>
+                            <button data-cmd="conda install -c conda-forge lammpsx" role="tab">conda</button>
+                        </div>
+                        <div class="install-line">
+                            <code><span class="prompt">$</span> <span id="install-cmd">pip install lammpsx</span></code>
+                            <button class="copy" id="copy" type="button">Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <a class="btn btn-primary" href="https://github.com/farismuhammad17/lammpsx" target="_blank" rel="noopener">Source Code</a>
+                        <a class="btn" href="https://pypi.org/project/lammpsx/" target="_blank" rel="noopener">PyPI</a>
+                        <a class="btn" href="#benchmark">Benchmark</a>
+                    </div>
+                </div>
+
+                <aside class="stat-card">
+                    <p class="stat-label">Reading a <span id="stat-size">LAMMPS</span> dump</p>
+                    <div class="stat-grid" id="stat-grid">
+                        <span class="stat-head"></span>
+                        <span class="stat-head">Speed</span>
+                        <span class="stat-head">Peak memory</span>
+                    </div>
+                    <p class="stat-note">Longer speed bars read faster; shorter memory bars use less. From the latest run in the repository.</p>
+                </aside>
+            </section>
+
+            <section class="panel code-panel">
+                <div class="panel-head">
+                    <h2>Use</h2>
+                    <p>Coming from MDAnalysis? It is usually a change of import.</p>
+                </div>
+<pre class="code"><code><span class="k">import</span> lammpsx
+
+u = lammpsx.Universe(<span class="s">"run.lammpstrj"</span>)
+xyz = u.trajectory.timeseries()     <span class="c"># (frames, atoms, 3) float64, sorted by atom id</span>
+
+<span class="k">for</span> ts <span class="k">in</span> u.trajectory[::<span class="n">10</span>]:
+    ts.positions, ts.velocities, ts.forces
+
+oxygen = u.select_atoms(<span class="s">"type 2"</span>)
+u.trajectory.timeseries(oxygen, start=<span class="n">100</span>, step=<span class="n">10</span>)</code></pre>
+            </section>
+
+            <section class="panel" id="benchmark">
+                <div class="panel-head">
+                    <h2>Benchmark</h2>
+                    <p>Every atom position of every frame of a LAMMPS melt dump, read into one array, warm page cache. Every reader's array is checked against lammpsx's. Results are read live from the <a href="https://github.com/farismuhammad17/lammpsx/tree/main/benchmark/results" target="_blank" rel="noopener">repository</a>.</p>
+                </div>
+
+                <figure class="plot plot-wide">
+                    <img src="https://raw.githubusercontent.com/farismuhammad17/lammpsx/main/benchmark/results/time.png" alt="Read time of lammpsx, MDAnalysis, ASE, OVITO and mdapy" width="1367" height="763" loading="lazy">
+                </figure>
+
+                <div class="plot-pair">
+                    <figure class="plot">
+                        <img src="https://raw.githubusercontent.com/farismuhammad17/lammpsx/main/benchmark/results/throughput.png" alt="Read speed in MB/s of each reader" width="1367" height="763" loading="lazy">
+                    </figure>
+                    <figure class="plot">
+                        <img src="https://raw.githubusercontent.com/farismuhammad17/lammpsx/main/benchmark/results/memory.png" alt="Peak memory of each reader" width="1367" height="763" loading="lazy">
+                    </figure>
+                </div>
+
+                <div class="table-head">
+                    <h3>Read speed by dump size</h3>
+                    <div class="sizes" id="sizes" role="tablist"></div>
+                </div>
+                <div class="table-wrap">
+                    <table class="bench">
+                        <thead>
+                            <tr>
+                                <th>Library</th>
+                                <th class="num">Read (s)</th>
+                                <th class="bar-col">MB/s</th>
+                                <th class="num">Peak memory</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bench-body">
+                            <tr><td colspan="4" class="loading">Loading results&hellip;</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="meta" id="bench-meta"></p>
+            </section>
+
+            <section class="panel">
+                <div class="panel-head">
+                    <h2>Why it is so fast</h2>
+                    <p>Reading a dump is turning text into numbers. lammpsx does that in C, straight from the file's mapped bytes into the output array, and never runs Python per atom or per frame.</p>
+                </div>
+
+                <ol class="reasons">
+                    <li><h3>Mapped, not read</h3><p><code>mmap</code> hands the parser the page cache's own bytes: no copies, no line objects.</p></li>
+                    <li><h3>Indexed once</h3><p>Opening reads only frame headers, counting newlines 64 bytes at a time. The index is saved next to the dump.</p></li>
+                    <li><h3>SIMD row splitting</h3><p>64 bytes become bitmasks of separators and newlines. Plain C vector extensions: SSE2 on x86-64, NEON on arm64.</p></li>
+                    <li><h3>8 digits at a time</h3><p>Eight bytes load as one 64-bit word and combine into a number in a few multiplies (SWAR).</p></li>
+                    <li><h3>Shortest exact float path</h3><p>Clinger's fast path for what LAMMPS writes, Eisel&ndash;Lemire for up to 19 digits, <code>strtod</code> only beyond.</p></li>
+                    <li><h3>Only what is asked for</h3><p>Each read plans the columns it needs. <code>timeseries(group)</code> drops a row as soon as its id is unwanted.</p></li>
+                    <li><h3>Straight to their place</h3><p>With ids 1..N, each row is written at its final index while parsing, so there is no sort.</p></li>
+                    <li><h3>Converted while parsing</h3><p>Scaled coordinates, image unwrapping and the origin shift happen per row, in C.</p></li>
+                    <li><h3>Every core</h3><p><code>timeseries</code> hands frames to every core; the C core releases the GIL.</p></li>
+                </ol>
+
+                <p class="exact">None of this changes a value. Every fast path has a slow reference it must equal, bit for bit, and <code>make fuzz</code> checks over a billion cases.</p>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <span>MIT License &middot; <a href="https://doi.org/10.5281/zenodo.25157403" target="_blank" rel="noopener">DOI 10.5281/zenodo.25157403</a></span>
+            <span><a href="https://git.farismuhd.dev/repo/lammpsx">Browse source</a> &middot; <a href="https://github.com/farismuhammad17/lammpsx/blob/main/CITATION.cff" target="_blank" rel="noopener">Cite Project</a></span>
+        </footer>
+    </body>
+</html>

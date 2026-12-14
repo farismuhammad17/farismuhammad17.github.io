@@ -32,6 +32,7 @@ def main() -> None:
         f"https://notes.{DOMAIN}/",
         f"https://farix.{DOMAIN}/",
         f"https://md2.{DOMAIN}/",
+        f"https://lammpsx.{DOMAIN}/",
     ]
 
     for page in list(found):
@@ -98,7 +99,6 @@ def main() -> None:
         for path in md2_css.glob("*.css"):
             rel = quote(path.relative_to(md2_css).as_posix())
             found.append(f"https://md2.{DOMAIN}/css/{rel}")
-            md2_css = Path("md2/css")
     md2_js = Path("md2/js")
     if md2_js.exists():
         for path in md2_js.glob("*.js"):
@@ -109,6 +109,18 @@ def main() -> None:
         for path in md2_assets.glob("*"):
             rel = quote(path.relative_to(md2_assets).as_posix())
             found.append(f"https://md2.{DOMAIN}/assets/{rel}")
+
+    # lammpsx
+    lammpsx_css = Path("lammpsx/css")
+    if lammpsx_css.exists():
+        for path in lammpsx_css.glob("*.css"):
+            rel = quote(path.relative_to(lammpsx_css).as_posix())
+            found.append(f"https://lammpsx.{DOMAIN}/css/{rel}")
+    lammpsx_js = Path("lammpsx/js")
+    if lammpsx_js.exists():
+        for path in lammpsx_js.glob("*.js"):
+            rel = quote(path.relative_to(lammpsx_js).as_posix())
+            found.append(f"https://lammpsx.{DOMAIN}/js/{rel}")
 
     # Archives
     archive_pdfs = Path("archive/pages")

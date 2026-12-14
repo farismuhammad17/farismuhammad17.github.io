@@ -70,6 +70,15 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
             },
             {
                 "@type": "SoftwareSourceCode",
+                "name": "lammpsx",
+                "author": { "@id": "https://farismuhd.dev" },
+                "codeRepository": "https://github.com/farismuhammad17/lammpsx",
+                "programmingLanguage": ["C", "Python"],
+                "license": "https://spdx.org/licenses/MIT.html",
+                "description": "The Fastest LAMMPS file parser."
+            },
+            {
+                "@type": "SoftwareSourceCode",
                 "name": "Markdown2",
                 "author": { "@id": "https://farismuhd.dev" },
                 "codeRepository": "https://github.com/farismuhammad17/Markdown2",
@@ -234,6 +243,47 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
         </div>
 
         <div class="page" data-page="2">
+            <h2>lammpsx</h2>
+            <a class="header-button" href="https://lammpsx.farismuhd.dev/">Explore</a>
+
+            <div class="tech-stack">
+                <span class="tech-tag">
+                    <img src="assets/logo_c.jpg" alt="C" class="tech-icon"> C
+                </span>
+                <span class="tech-tag">
+                    <img src="assets/logo_py.jpg" alt="Python" class="tech-icon"> Python
+                </span>
+                <span class="tech-tag">
+                    <img src="assets/logo_mit.jpg" alt="MIT" class="tech-icon"> MIT
+                </span>
+            </div>
+
+            <p>
+                The work of Daniel Lemire and Geoff Langdale on <a href="https://github.com/simdjson/simdjson">simdjson</a>
+                inspired me to look for file formats whose readers aren't as fast as they could be.
+            </p>
+            <p>
+                That led me to the <a href="https://www.lammps.org/">LAMMPS</a> dump format, which is usually read through larger
+                libraries such as MDAnalysis, OVITO and ASE. Reading files is only one part of what those libraries do, so none of
+                them is built purely for speed.
+            </p>
+
+            <div class="code-block">$ pip install lammpsx</div>
+
+            <p>
+                lammpsx is my attempt at a LAMMPS dump reader with an MDAnalysis-style API that reads at over 1 GB/s on my machine,
+                compared with roughly 15 MB/s for MDAnalysis.
+            </p>
+
+            <img src="https://raw.githubusercontent.com/farismuhammad17/lammpsx/main/benchmark/results/time.png" alt="lammpsx time to file size benchmark" />
+
+            <p>
+                This benchmark compares several popular readers under the same conditions. The y-axis shows time on a logarithmic scale,
+                and the x-axis shows the five file sizes tested. The full results are on the <a href="https://lammpsx.farismuhd.dev/">lammpsx website</a>.
+            </p>
+        </div>
+
+        <div class="page" data-page="3">
             <h2>Markdown2</h2>
             <a class="header-button" href="https://md2.farismuhd.dev/">Explore</a>
 
@@ -268,7 +318,7 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
             <img src="assets/md2_demo.jpg" alt="A Project Euler writing example" />
         </div>
 
-        <div class="page" data-page="3">
+        <div class="page" data-page="4">
             <h2>LogicGates</h2>
             <a class="header-button" href="https://git.farismuhd.dev/repo/LogicGates">Source code</a>
 
@@ -319,7 +369,7 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
             <p>Press 'N' to create a new element and 'D' to toggle delete mode.</p>
         </div>
 
-        <div class="page" data-page="4">
+        <div class="page" data-page="5">
             <h2>LedgerMap</h2>
             <a class="header-button" href="https://git.farismuhd.dev/repo/LedgerMap">Source code</a>
 
@@ -365,7 +415,48 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
             <img src="assets/ledgermap_demo2.jpg" alt="Inputs demo" />
         </div>
 
-        <div class="page" data-page="5">
+        <div class="page" data-page="6">
+            <h2>CodeServer.py</h2>
+            <a class="header-button" href="https://git.farismuhd.dev/repo/CodeServer.py">Source code</a>
+
+            <div class="tech-stack">
+                <span class="tech-tag">
+                    <img src="assets/logo_py.jpg" alt="Python" class="tech-icon"> Python
+                </span>
+                <span class="tech-tag">
+                    <img src="assets/logo_mysql.jpg" alt="MySQL" class="tech-icon"> MySQL
+                </span>
+                <span class="tech-tag">
+                    <img src="assets/logo_flask.jpg" alt="Flask" class="tech-icon"> Flask
+                </span>
+                <span class="tech-tag">
+                    <img src="assets/logo_pylint.jpg" alt="Pylint" class="tech-icon"> Pylint
+                </span>
+                <span class="tech-tag">
+                    <img src="assets/logo_tailscale.jpg" alt="Tailscale" class="tech-icon"> Tailscale
+                </span>
+                <span class="tech-tag">
+                    <img src="assets/logo_apache2.jpg" alt="Apache 2.0" class="tech-icon"> Apache 2.0
+                </span>
+            </div>
+
+            <p>
+                A remote development environment I built for my final secondary-school project. It uses Tailscale
+                to connect a "server" computer to the internet, with APIs built in Flask. "Client" computers then
+                connect through a Tkinter IDE and work on the server as if it were their own machine.
+            </p>
+
+            <img src="assets/codeserver_demo.jpg" alt="Project demo" />
+
+            <h3>Server Security</h3>
+
+            <p>
+                Each client terminal runs in its own sandbox, so it can't affect the actual server. The server also
+                supports an ignore file to hide chosen files from clients.
+            </p>
+        </div>
+
+        <div class="page" data-page="7">
             <h2>Detrace</h2>
             <a class="header-button" href="https://git.farismuhd.dev/repo/Detrace">Source code</a>
 
@@ -415,47 +506,6 @@ Target: 54564a45566b30325645564a546b4a4551566454575535425755453950543039
                 Detrace checks whether its output is correct by comparing each word against a supplied
                 dictionary. If enough words match to pass a set threshold, it treats the result as valid
                 plaintext. The CLI also includes several other commands for different operations.
-            </p>
-        </div>
-
-        <div class="page" data-page="6">
-            <h2>CodeServer.py</h2>
-            <a class="header-button" href="https://git.farismuhd.dev/repo/CodeServer.py">Source code</a>
-
-            <div class="tech-stack">
-                <span class="tech-tag">
-                    <img src="assets/logo_py.jpg" alt="Python" class="tech-icon"> Python
-                </span>
-                <span class="tech-tag">
-                    <img src="assets/logo_mysql.jpg" alt="MySQL" class="tech-icon"> MySQL
-                </span>
-                <span class="tech-tag">
-                    <img src="assets/logo_flask.jpg" alt="Flask" class="tech-icon"> Flask
-                </span>
-                <span class="tech-tag">
-                    <img src="assets/logo_pylint.jpg" alt="Pylint" class="tech-icon"> Pylint
-                </span>
-                <span class="tech-tag">
-                    <img src="assets/logo_tailscale.jpg" alt="Tailscale" class="tech-icon"> Tailscale
-                </span>
-                <span class="tech-tag">
-                    <img src="assets/logo_apache2.jpg" alt="Apache 2.0" class="tech-icon"> Apache 2.0
-                </span>
-            </div>
-
-            <p>
-                A remote development environment I built for my final secondary-school project. It uses Tailscale
-                to connect a "server" computer to the internet, with APIs built in Flask. "Client" computers then
-                connect through a Tkinter IDE and work on the server as if it were their own machine.
-            </p>
-
-            <img src="assets/codeserver_demo.jpg" alt="Project demo" />
-
-            <h3>Server Security</h3>
-
-            <p>
-                Each client terminal runs in its own sandbox, so it can't affect the actual server. The server also
-                supports an ignore file to hide chosen files from clients.
             </p>
         </div>
 
