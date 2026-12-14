@@ -1,0 +1,693 @@
+/*
+----------------------------------------------------------------
+Copyright (c) 2026 Faris Muhammad. All rights reserved.
+
+    Unauthorized copying, modification, distribution, or use of
+    this file, via any medium, is strictly prohibited without
+    prior written permission.
+
+- farismuhd.dev
+----------------------------------------------------------------
+*/
+
+:root {
+    --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", "JetBrains Mono", Consolas, monospace;
+
+    --bg: #f3f5f6;
+    --panel: rgba(255, 255, 255, 0.78);
+    --ink: #14181d;
+    --muted: #5c6670;
+    --rule: #dfe4e8;
+    --accent: #1f6fdc;
+    --accent-soft: #e6effc;
+    --mid: #f0932b;
+    --last: #dc3a32;
+    --code-bg: #10161d;
+
+    --width: 1080px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #b6c0c9 var(--bg);
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #b6c0c9;
+    border: 2px solid var(--bg);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #97a3ae;
+}
+
+#molecules {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+a {
+    color: var(--accent);
+}
+
+code {
+    font-family: var(--mono);
+    font-size: 0.88em;
+}
+
+p code,
+li code {
+    padding: 0.05em 0.35em;
+    border-radius: 4px;
+    background: rgba(20, 24, 29, 0.06);
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    max-width: var(--width);
+    margin: 0 auto;
+    padding: 1.1rem 1.25rem 0;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+}
+
+.topbar a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.topbar a:hover {
+    color: var(--ink);
+}
+
+.topbar .brand {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+main {
+    max-width: var(--width);
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    padding: 5.5rem 0 4.5rem;
+}
+
+.hero-text {
+    text-shadow: 0 0 6px var(--bg), 0 0 12px var(--bg);
+}
+
+.hero-text .install,
+.hero-text .actions {
+    text-shadow: none;
+}
+
+.kicker {
+    margin: 0 0 0.6rem;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+h1 {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: clamp(3.2rem, 8vw, 5.4rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.04em;
+}
+
+h1 span {
+    color: var(--accent);
+}
+
+.tagline {
+    max-width: 30rem;
+    margin: 1.4rem 0 2rem;
+    font-size: 1.15rem;
+    color: var(--muted);
+}
+
+.install {
+    max-width: 30rem;
+    border-radius: 10px;
+    background: var(--code-bg);
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(16, 22, 29, 0.18);
+}
+
+.install-tabs {
+    display: flex;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.install-tabs button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: #8b97a3;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.install-tabs button.active {
+    color: #fff;
+    border-bottom-color: var(--accent);
+}
+
+.install-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1rem;
+}
+
+.install-line code {
+    color: #e8edf2;
+    font-size: 0.92rem;
+    white-space: nowrap;
+    overflow-x: auto;
+}
+
+.install-line .prompt {
+    color: #5f6b77;
+}
+
+.copy {
+    flex-shrink: 0;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 6px;
+    background: none;
+    color: #c9d2db;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+.copy:hover {
+    border-color: rgba(255, 255, 255, 0.4);
+    color: #fff;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 1.6rem;
+}
+
+.btn {
+    padding: 0.6rem 1.15rem;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--ink);
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 0.15s, transform 0.15s;
+}
+
+.btn:hover {
+    border-color: #b9c3cc;
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    border-color: #185bb8;
+    background: #185bb8;
+}
+
+.stat-card {
+    padding: 1.5rem 1.6rem;
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    background: var(--panel);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: 0 12px 40px rgba(20, 40, 60, 0.08);
+}
+
+.stat-label {
+    margin: 0 0 1rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: auto 1fr 1fr;
+    gap: 0.75rem 1.1rem;
+    align-items: end;
+}
+
+.stat-head {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.stat-name {
+    padding-bottom: 0.05rem;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    line-height: 1.3;
+}
+
+.stat-name.us {
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.stat-cell span {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    line-height: 1.2;
+    text-align: right;
+}
+
+.stat-cell span b {
+    font-size: 0.88rem;
+}
+
+.stat-bar {
+    height: 7px;
+    margin-top: 0.3rem;
+    border-radius: 4px;
+    background: rgba(20, 24, 29, 0.07);
+    overflow: hidden;
+}
+
+.stat-bar i {
+    display: block;
+    width: 0;
+    min-width: 3px;
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.8s ease;
+}
+
+.stat-bar .us {
+    background: var(--accent);
+}
+
+.stat-bar .mid {
+    background: var(--mid);
+}
+
+.stat-bar .last {
+    background: var(--last);
+}
+
+.stat-note {
+    margin: 1.1rem 0 0;
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+
+.panel {
+    margin-bottom: 2rem;
+    padding: 2.4rem 2.6rem;
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    background: var(--panel);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.panel-head {
+    margin-bottom: 1.6rem;
+}
+
+h2 {
+    margin: 0 0 0.4rem;
+    font-size: 1.55rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.panel-head p {
+    max-width: 46rem;
+    margin: 0;
+    color: var(--muted);
+}
+
+.code {
+    margin: 0;
+    padding: 1.3rem 1.5rem;
+    border-radius: 10px;
+    background: var(--code-bg);
+    color: #e8edf2;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    overflow-x: auto;
+}
+
+.code code {
+    font-size: inherit;
+}
+
+.code .k {
+    color: #ff8f73;
+}
+
+.code .s {
+    color: #9fdc8e;
+}
+
+.code .n {
+    color: #f2c46d;
+}
+
+.code .c {
+    color: #6c7a88;
+}
+
+.plot {
+    margin: 0;
+    padding: 0.6rem;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    background: #fff;
+}
+
+.plot img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.plot-wide {
+    margin-bottom: 1rem;
+}
+
+.plot-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.table-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin: 2.4rem 0 1rem;
+}
+
+h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.sizes {
+    display: flex;
+    gap: 0.3rem;
+    padding: 0.25rem;
+    border-radius: 8px;
+    background: rgba(20, 24, 29, 0.06);
+}
+
+.sizes button {
+    padding: 0.3rem 0.75rem;
+    border: none;
+    border-radius: 6px;
+    background: none;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.sizes button.active {
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.bench {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+.bench th {
+    padding: 0.55rem 0.8rem;
+    border-bottom: 1px solid var(--ink);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--muted);
+}
+
+.bench td {
+    padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid var(--rule);
+    white-space: nowrap;
+}
+
+.bench .num {
+    text-align: right;
+    font-family: var(--mono);
+}
+
+.bench .bar-col {
+    width: 40%;
+}
+
+.bench tr.ours td:first-child {
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.bench .bar {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--mono);
+}
+
+.bench .bar i {
+    display: block;
+    height: 8px;
+    min-width: 3px;
+    border-radius: 4px;
+    background: #aab5c0;
+    transition: width 0.5s ease;
+}
+
+.bench tr.ours .bar i {
+    background: var(--accent);
+}
+
+.bench .loading {
+    color: var(--muted);
+    text-align: center;
+}
+
+.meta {
+    margin: 0.9rem 0 0;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.reasons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: reason;
+}
+
+.reasons li {
+    position: relative;
+    padding: 1.1rem 1.2rem 1.2rem;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.7);
+    counter-increment: reason;
+}
+
+.reasons li::before {
+    content: counter(reason, decimal-leading-zero);
+    display: block;
+    margin-bottom: 0.4rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+}
+
+.reasons h3 {
+    margin-bottom: 0.3rem;
+    font-size: 0.98rem;
+}
+
+.reasons p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+}
+
+.exact {
+    margin: 1.5rem 0 0;
+    padding: 1rem 1.2rem;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    background: var(--accent-soft);
+    font-size: 0.95rem;
+}
+
+.reads {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.reads li {
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.reads li::before {
+    content: "";
+    position: absolute;
+    left: 0.2rem;
+    top: 0.6em;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    max-width: var(--width);
+    margin: 0 auto;
+    padding: 1rem 1.25rem 2.5rem;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+
+.footer a {
+    color: var(--muted);
+}
+
+.footer a:hover {
+    color: var(--ink);
+}
+
+@media (max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        padding: 3.5rem 0 3rem;
+    }
+
+    .reasons {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .panel {
+        padding: 1.6rem 1.2rem;
+    }
+
+    .plot-pair,
+    .reasons,
+    .reads {
+        grid-template-columns: 1fr;
+    }
+
+    .bench .bar-col {
+        width: auto;
+    }
+
+    .stat-card {
+        padding: 1.3rem 1.1rem;
+    }
+
+    .stat-grid {
+        grid-template-columns: minmax(0, 5.5rem) 1fr 1fr;
+        gap: 0.7rem 0.8rem;
+    }
+
+    .stat-head,
+    .stat-cell span {
+        white-space: nowrap;
+    }
+}
