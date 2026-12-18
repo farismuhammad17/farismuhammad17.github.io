@@ -1,3 +1,0 @@
-User-agent: *
-Disallow: /cdn-cgi/
-Sitemap: https://lammpsx.farismuhd.dev/sitemap.xml

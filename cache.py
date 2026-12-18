@@ -32,7 +32,7 @@ def main() -> None:
         f"https://notes.{DOMAIN}/",
         f"https://farix.{DOMAIN}/",
         f"https://md2.{DOMAIN}/",
-        f"https://lammpsx.{DOMAIN}/",
+        f"https://trajet.{DOMAIN}/",
     ]
 
     for page in list(found):
@@ -110,17 +110,17 @@ def main() -> None:
             rel = quote(path.relative_to(md2_assets).as_posix())
             found.append(f"https://md2.{DOMAIN}/assets/{rel}")
 
-    # lammpsx
-    lammpsx_css = Path("lammpsx/css")
-    if lammpsx_css.exists():
-        for path in lammpsx_css.glob("*.css"):
-            rel = quote(path.relative_to(lammpsx_css).as_posix())
-            found.append(f"https://lammpsx.{DOMAIN}/css/{rel}")
-    lammpsx_js = Path("lammpsx/js")
-    if lammpsx_js.exists():
-        for path in lammpsx_js.glob("*.js"):
-            rel = quote(path.relative_to(lammpsx_js).as_posix())
-            found.append(f"https://lammpsx.{DOMAIN}/js/{rel}")
+    # trajet
+    trajet_css = Path("trajet/css")
+    if trajet_css.exists():
+        for path in trajet_css.glob("*.css"):
+            rel = quote(path.relative_to(trajet_css).as_posix())
+            found.append(f"https://trajet.{DOMAIN}/css/{rel}")
+    trajet_js = Path("trajet/js")
+    if trajet_js.exists():
+        for path in trajet_js.glob("*.js"):
+            rel = quote(path.relative_to(trajet_js).as_posix())
+            found.append(f"https://trajet.{DOMAIN}/js/{rel}")
 
     # Archives
     archive_pdfs = Path("archive/pages")
