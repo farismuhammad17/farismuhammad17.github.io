@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /cdn-cgi/
+Sitemap: https://trajet.farismuhd.dev/sitemap.xml

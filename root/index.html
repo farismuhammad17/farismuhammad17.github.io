@@ -70,9 +70,9 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
             },
             {
                 "@type": "SoftwareSourceCode",
-                "name": "lammpsx",
+                "name": "trajet",
                 "author": { "@id": "https://farismuhd.dev" },
-                "codeRepository": "https://github.com/farismuhammad17/lammpsx",
+                "codeRepository": "https://github.com/farismuhammad17/trajet",
                 "programmingLanguage": ["C", "Python"],
                 "license": "https://spdx.org/licenses/MIT.html",
                 "description": "The Fastest LAMMPS file parser."
@@ -243,8 +243,8 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
         </div>
 
         <div class="page" data-page="2">
-            <h2>lammpsx</h2>
-            <a class="header-button" href="https://lammpsx.farismuhd.dev/">Explore</a>
+            <h2>trajet</h2>
+            <a class="header-button" href="https://trajet.farismuhd.dev/">Explore</a>
 
             <div class="tech-stack">
                 <span class="tech-tag">
@@ -259,7 +259,7 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
             </div>
 
             <p>
-                The work of Daniel Lemire and Geoff Langdale on <a href="https://github.com/simdjson/simdjson">simdjson</a>
+                The work of Daniel Lemire and Geoff Langdale on <a href="https://github.com/simdjson/simdjson" target="_blank">simdjson</a>
                 inspired me to look for file formats whose readers aren't as fast as they could be.
             </p>
             <p>
@@ -268,18 +268,18 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
                 them is built purely for speed.
             </p>
 
-            <div class="code-block">$ pip install lammpsx</div>
+            <div class="code-block">$ pip install trajet</div>
 
             <p>
-                lammpsx is my attempt at a LAMMPS dump reader with an MDAnalysis-style API that reads at over 1 GB/s on my machine,
+                trajet is my attempt at a LAMMPS dump reader with an MDAnalysis-style API that reads at over 1 GB/s on my machine,
                 compared with roughly 15 MB/s for MDAnalysis.
             </p>
 
-            <img src="https://raw.githubusercontent.com/farismuhammad17/lammpsx/main/benchmark/results/time.png" alt="lammpsx time to file size benchmark" />
+            <img src="https://raw.githubusercontent.com/farismuhammad17/trajet/main/benchmark/results/time.png" alt="trajet time to file size benchmark" />
 
             <p>
                 This benchmark compares several popular readers under the same conditions. The y-axis shows time on a logarithmic scale,
-                and the x-axis shows the five file sizes tested. The full results are on the <a href="https://lammpsx.farismuhd.dev/">lammpsx website</a>.
+                and the x-axis shows the five file sizes tested. The full results are on the <a href="https://trajet.farismuhd.dev/" target="_blank">trajet website</a>.
             </p>
         </div>
 
@@ -312,7 +312,7 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
             <p>
                 Existing tools didn't meet my needs: they were clunky, hard to learn, or paid. So I wrote Markdown2. It extends Markdown with its
                 own syntax and renders straight to a typeset PDF, with a live preview beside the editor as you type. It is also packaged into a
-                cross-platform Electron app, so you can run it can run locally.
+                cross-platform Electron app, so you can run it locally.
             </p>
 
             <img src="assets/md2_demo.jpg" alt="A Project Euler writing example" />
@@ -537,7 +537,7 @@ Target: 54564a45566b30325645564a546b4a4551566454575535425755453950543039
                     <div class="sub" id="sidebarProjects">
                         <ul>
                             <li><a href="https://farix.farismuhd.dev/">Farix OS</a></li>
-                            <li><a href="https://lammpsx.farismuhd.dev/">lammpsx</a></li>
+                            <li><a href="https://trajet.farismuhd.dev/">trajet</a></li>
                             <li><a href="https://md2.farismuhd.dev/">Markdown2</a></li>
                             <li><a href="https://git.farismuhd.dev/repo/LogicGates">LogicGates</a></li>
                             <li><a href="https://git.farismuhd.dev/repo/LedgerMap">LedgerMap</a></li>

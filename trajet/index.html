@@ -15,8 +15,8 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>lammpsx</title>
-        <meta name="description" content="lammpsx: the fastest LAMMPS dump reader. A C core with an MDAnalysis-style API, exact to the bit.">
+        <title>trajet</title>
+        <meta name="description" content="trajet: the fastest LAMMPS dump reader. A C core with an MDAnalysis-style API, exact to the bit.">
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,30 +31,30 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
 
         <header class="topbar">
             <a href="https://farismuhd.dev/" class="brand">Faris Muhammad</a>
-            <a href="/">lammpsx.farismuhd.dev</a>
+            <a href="/">trajet.farismuhd.dev</a>
         </header>
 
         <main>
             <section class="hero">
                 <div class="hero-text">
                     <p class="kicker">LAMMPS dump reader for Python</p>
-                    <h1>lammps<span>x</span></h1>
+                    <h1>tra<span>jet</span></h1>
                     <p class="tagline">The fastest LAMMPS dump reader we've benchmarked. A C core and a Python API similar to MDAnalysis, and output that matches to the bit.</p>
 
                     <div class="install">
                         <div class="install-tabs" role="tablist">
-                            <button class="active" data-cmd="pip install lammpsx" role="tab">pip</button>
-                            <button data-cmd="conda install -c conda-forge lammpsx" role="tab">conda</button>
+                            <button class="active" data-cmd="pip install trajet" role="tab">pip</button>
+                            <button data-cmd="conda install -c conda-forge trajet" role="tab">conda</button>
                         </div>
                         <div class="install-line">
-                            <code><span class="prompt">$</span> <span id="install-cmd">pip install lammpsx</span></code>
+                            <code><span class="prompt">$</span> <span id="install-cmd">pip install trajet</span></code>
                             <button class="copy" id="copy" type="button">Copy</button>
                         </div>
                     </div>
 
                     <div class="actions">
-                        <a class="btn btn-primary" href="https://github.com/farismuhammad17/lammpsx" target="_blank" rel="noopener">Source Code</a>
-                        <a class="btn" href="https://pypi.org/project/lammpsx/" target="_blank" rel="noopener">PyPI</a>
+                        <a class="btn btn-primary" href="https://github.com/farismuhammad17/trajet" target="_blank" rel="noopener">Source Code</a>
+                        <a class="btn" href="https://pypi.org/project/trajet/" target="_blank" rel="noopener">PyPI</a>
                         <a class="btn" href="#benchmark">Benchmark</a>
                     </div>
                 </div>
@@ -75,9 +75,9 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
                     <h2>Use</h2>
                     <p>Coming from MDAnalysis? It is usually a change of import.</p>
                 </div>
-<pre class="code"><code><span class="k">import</span> lammpsx
+<pre class="code"><code><span class="k">import</span> trajet
 
-u = lammpsx.Universe(<span class="s">"run.lammpstrj"</span>)
+u = trajet.Universe(<span class="s">"run.lammpstrj"</span>)
 xyz = u.trajectory.timeseries()     <span class="c"># (frames, atoms, 3) float64, sorted by atom id</span>
 
 <span class="k">for</span> ts <span class="k">in</span> u.trajectory[::<span class="n">10</span>]:
@@ -90,19 +90,19 @@ u.trajectory.timeseries(oxygen, start=<span class="n">100</span>, step=<span cla
             <section class="panel" id="benchmark">
                 <div class="panel-head">
                     <h2>Benchmark</h2>
-                    <p>Every atom position of every frame of a LAMMPS melt dump, read into one array, warm page cache. Every reader's array is checked against lammpsx's. Results are read live from the <a href="https://github.com/farismuhammad17/lammpsx/tree/main/benchmark/results" target="_blank" rel="noopener">repository</a>.</p>
+                    <p>Every atom position of every frame of a LAMMPS melt dump, read into one array, warm page cache. Every reader's array is checked against trajet's. Results are read live from the <a href="https://github.com/farismuhammad17/trajet/tree/main/benchmark/results" target="_blank" rel="noopener">repository</a>.</p>
                 </div>
 
                 <figure class="plot plot-wide">
-                    <img src="https://raw.githubusercontent.com/farismuhammad17/lammpsx/main/benchmark/results/time.png" alt="Read time of lammpsx, MDAnalysis, ASE, OVITO and mdapy" width="1367" height="763" loading="lazy">
+                    <img src="https://raw.githubusercontent.com/farismuhammad17/trajet/main/benchmark/results/time.png" alt="Read time of trajet, MDAnalysis, ASE, OVITO and mdapy" width="1367" height="763" loading="lazy">
                 </figure>
 
                 <div class="plot-pair">
                     <figure class="plot">
-                        <img src="https://raw.githubusercontent.com/farismuhammad17/lammpsx/main/benchmark/results/throughput.png" alt="Read speed in MB/s of each reader" width="1367" height="763" loading="lazy">
+                        <img src="https://raw.githubusercontent.com/farismuhammad17/trajet/main/benchmark/results/throughput.png" alt="Read speed in MB/s of each reader" width="1367" height="763" loading="lazy">
                     </figure>
                     <figure class="plot">
-                        <img src="https://raw.githubusercontent.com/farismuhammad17/lammpsx/main/benchmark/results/memory.png" alt="Peak memory of each reader" width="1367" height="763" loading="lazy">
+                        <img src="https://raw.githubusercontent.com/farismuhammad17/trajet/main/benchmark/results/memory.png" alt="Peak memory of each reader" width="1367" height="763" loading="lazy">
                     </figure>
                 </div>
 
@@ -131,7 +131,7 @@ u.trajectory.timeseries(oxygen, start=<span class="n">100</span>, step=<span cla
             <section class="panel">
                 <div class="panel-head">
                     <h2>Why it is so fast</h2>
-                    <p>Reading a dump is turning text into numbers. lammpsx does that in C, straight from the file's mapped bytes into the output array, and never runs Python per atom or per frame.</p>
+                    <p>Reading a dump is turning text into numbers. trajet does that in C, straight from the file's mapped bytes into the output array, and never runs Python per atom or per frame.</p>
                 </div>
 
                 <ol class="reasons">
@@ -152,7 +152,7 @@ u.trajectory.timeseries(oxygen, start=<span class="n">100</span>, step=<span cla
 
         <footer class="footer">
             <span>MIT License &middot; <a href="https://doi.org/10.5281/zenodo.25157403" target="_blank" rel="noopener">DOI 10.5281/zenodo.25157403</a></span>
-            <span><a href="https://git.farismuhd.dev/repo/lammpsx">Browse source</a> &middot; <a href="https://github.com/farismuhammad17/lammpsx/blob/main/CITATION.cff" target="_blank" rel="noopener">Cite Project</a></span>
+            <span><a href="https://git.farismuhd.dev/repo/trajet">Browse source</a> &middot; <a href="https://github.com/farismuhammad17/trajet/blob/main/CITATION.cff" target="_blank" rel="noopener">Cite Project</a></span>
         </footer>
     </body>
 </html>

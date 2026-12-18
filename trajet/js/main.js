@@ -10,11 +10,11 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
 ----------------------------------------------------------------
 */
 
-const BENCHMARK_URL = "https://raw.githubusercontent.com/farismuhammad17/lammpsx/main/benchmark/results/benchmark.json";
+const BENCHMARK_URL = "https://raw.githubusercontent.com/farismuhammad17/trajet/main/benchmark/results/benchmark.json";
 
 const LIBRARY_NAMES = {
-    "lammpsx": "lammpsx",
-    "lammpsx-1": "lammpsx, 1 thread",
+    "trajet": "trajet",
+    "trajet-1": "trajet, 1 thread",
     "mdanalysis": "MDAnalysis",
     "ase": "ASE",
     "ovito": "OVITO",
@@ -72,13 +72,13 @@ function renderStat(rows, size) {
     const sorted = rows.slice().sort((a, b) => a.seconds - b.seconds);
     const fastest = Math.max(...sorted.map(r => r.file_mb / r.seconds));
     const heaviest = Math.max(...sorted.map(r => r.peak_mb));
-    const others = sorted.filter(r => !r.library.startsWith("lammpsx"));
+    const others = sorted.filter(r => !r.library.startsWith("trajet"));
     const slowest = others[others.length - 1];
 
     document.getElementById("stat-size").textContent = sizeLabel(size);
 
     sorted.forEach(r => {
-        const ours = r.library.startsWith("lammpsx");
+        const ours = r.library.startsWith("trajet");
         const tone = ours ? "us" : r === slowest ? "last" : "mid";
         const rate = r.file_mb / r.seconds;
 
@@ -107,7 +107,7 @@ function renderTable(rows) {
         .map(r => {
             const rate = r.file_mb / r.seconds;
             const tr = document.createElement("tr");
-            if (r.library.startsWith("lammpsx")) tr.className = "ours";
+            if (r.library.startsWith("trajet")) tr.className = "ours";
 
             const name = document.createElement("td");
             name.textContent = LIBRARY_NAMES[r.library] || r.library;
@@ -185,7 +185,7 @@ async function loadBenchmark() {
         select(largest);
     } catch {
         document.querySelector(".stat-card").hidden = true;
-        body.innerHTML = '<tr><td colspan="4" class="loading">Could not load the results. They are in the <a href="https://github.com/farismuhammad17/lammpsx/tree/main/benchmark/results">repository</a>.</td></tr>';
+        body.innerHTML = '<tr><td colspan="4" class="loading">Could not load the results. They are in the <a href="https://github.com/farismuhammad17/trajet/tree/main/benchmark/results">repository</a>.</td></tr>';
     }
 }
 
