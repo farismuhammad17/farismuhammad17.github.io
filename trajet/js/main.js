@@ -11,6 +11,7 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
 */
 
 const BENCHMARK_URL = "https://raw.githubusercontent.com/farismuhammad17/trajet/main/benchmark/results/benchmark.json";
+const DEFAULT_SIZE = "1gb";
 
 const LIBRARY_NAMES = {
     "trajet": "trajet",
@@ -163,8 +164,8 @@ async function loadBenchmark() {
         const sizes = [...bySize.keys()].sort((a, b) => bySize.get(a)[0].file_mb - bySize.get(b)[0].file_mb);
         if (!sizes.length) throw new Error("empty");
 
-        const largest = sizes[sizes.length - 1];
-        renderStat(bySize.get(largest), largest);
+        const initial = sizes.find(s => s.toLowerCase() === DEFAULT_SIZE) ?? sizes[sizes.length - 1];
+        renderStat(bySize.get(initial), initial);
         renderMeta(data.meta);
 
         const buttons = document.getElementById("sizes");
@@ -182,7 +183,7 @@ async function loadBenchmark() {
             return b;
         }));
 
-        select(largest);
+        select(initial);
     } catch {
         document.querySelector(".stat-card").hidden = true;
         body.innerHTML = '<tr><td colspan="4" class="loading">Could not load the results. They are in the <a href="https://github.com/farismuhammad17/trajet/tree/main/benchmark/results">repository</a>.</td></tr>';
