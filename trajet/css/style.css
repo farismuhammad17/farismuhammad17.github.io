@@ -560,40 +560,29 @@ h3 {
     color: var(--muted);
 }
 
-.reasons {
+.supports {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1rem;
     margin: 0;
     padding: 0;
     list-style: none;
-    counter-reset: reason;
 }
 
-.reasons li {
+.supports li {
     position: relative;
     padding: 1.1rem 1.2rem 1.2rem;
     border: 1px solid var(--rule);
     border-radius: 10px;
     background: rgba(255, 255, 255, 0.7);
-    counter-increment: reason;
 }
 
-.reasons li::before {
-    content: counter(reason, decimal-leading-zero);
-    display: block;
-    margin-bottom: 0.4rem;
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    color: var(--accent);
-}
-
-.reasons h3 {
+.supports h3 {
     margin-bottom: 0.3rem;
     font-size: 0.98rem;
 }
 
-.reasons p {
+.supports p {
     margin: 0;
     font-size: 0.88rem;
     color: var(--muted);
@@ -661,7 +650,7 @@ h3 {
         padding: 3.5rem 0 3rem;
     }
 
-    .reasons {
+    .supports {
         grid-template-columns: 1fr 1fr;
     }
 }
@@ -672,7 +661,7 @@ h3 {
     }
 
     .plot-pair,
-    .reasons,
+    .supports,
     .reads {
         grid-template-columns: 1fr;
     }

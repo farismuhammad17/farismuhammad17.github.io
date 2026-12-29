@@ -128,25 +128,25 @@ u.trajectory.timeseries(oxygen, start=<span class="n">100</span>, step=<span cla
                 <p class="meta" id="bench-meta"></p>
             </section>
 
-            <section class="panel">
+            <section class="panel" id="supports">
                 <div class="panel-head">
-                    <h2>Why it is so fast</h2>
-                    <p>Reading a dump is turning text into numbers. trajet does that in C, straight from the file's mapped bytes into the output array, and never runs Python per atom or per frame.</p>
+                    <h2>What it supports</h2>
+                    <p>The dumps your simulations already write, opened as they are.</p>
                 </div>
 
-                <ol class="reasons">
-                    <li><h3>Mapped, not read</h3><p><code>mmap</code> hands the parser the page cache's own bytes: no copies, no line objects.</p></li>
-                    <li><h3>Indexed once</h3><p>Opening reads only frame headers, counting newlines 64 bytes at a time. The index is saved next to the dump.</p></li>
-                    <li><h3>SIMD row splitting</h3><p>64 bytes become bitmasks of separators and newlines. Plain C vector extensions: SSE2 on x86-64, NEON on arm64.</p></li>
-                    <li><h3>8 digits at a time</h3><p>Eight bytes load as one 64-bit word and combine into a number in a few multiplies (SWAR).</p></li>
-                    <li><h3>Shortest exact float path</h3><p>Clinger's fast path for what LAMMPS writes, Eisel&ndash;Lemire for up to 19 digits, <code>strtod</code> only beyond.</p></li>
-                    <li><h3>Only what is asked for</h3><p>Each read plans the columns it needs. <code>timeseries(group)</code> drops a row as soon as its id is unwanted.</p></li>
-                    <li><h3>Straight to their place</h3><p>With ids 1..N, each row is written at its final index while parsing, so there is no sort.</p></li>
-                    <li><h3>Converted while parsing</h3><p>Scaled coordinates, image unwrapping and the origin shift happen per row, in C.</p></li>
-                    <li><h3>Every core</h3><p><code>timeseries</code> hands frames to every core; the C core releases the GIL.</p></li>
-                </ol>
+                <ul class="supports">
+                    <li><h3>LAMMPS text dumps</h3><p><code>dump atom</code> and <code>dump custom</code>, with any columns, numbers or text, in orthogonal or triclinic boxes.</p></li>
+                    <li><h3>Compressed dumps</h3><p>Opens <code>.gz</code> and <code>.zst</code> files directly, with no unpacking first. zstd needs Python 3.14 or <code>trajet[zstd]</code>.</p></li>
+                    <li><h3>Many files as one</h3><p>One file per timestep (<code>dump.*</code>), one per processor (<code>dump.%</code>), or a list of files, read as a single trajectory.</p></li>
+                    <li><h3>Data files</h3><p>Charges, masses, bonds, angles, dihedrals and impropers from a LAMMPS data file.</p></li>
+                    <li><h3>More than positions</h3><p>Velocities, forces, and any other column in the dump, such as <code>c_pe</code>.</p></li>
+                    <li><h3>Every coordinate style</h3><p><code>x</code>, <code>xs</code>, <code>xu</code> or <code>xsu</code>, found automatically. Image flags can be unwrapped for you.</p></li>
+                    <li><h3>Dumps larger than memory</h3><p>Read frame by frame, only the atoms you select, or straight into an array on disk.</p></li>
+                    <li><h3>Unfinished runs</h3><p>A last frame that was cut off is dropped and counted, and the rest reads normally. Bad rows are reported by frame and line.</p></li>
+                    <li><h3>Linux, macOS and Windows</h3><p>Python 3.10 or later. numpy is the only dependency, and wheels are prebuilt.</p></li>
+                </ul>
 
-                <p class="exact">None of this changes a value. Every fast path has a slow reference it must equal, bit for bit, and <code>make fuzz</code> checks over a billion cases.</p>
+                <p class="exact">Not supported: binary dumps, the <code>local</code>, <code>grid</code>, <code>xyz</code>, <code>yaml</code> and <code>cfg</code> dump styles, and general triclinic boxes.</p>
             </section>
         </main>
 
