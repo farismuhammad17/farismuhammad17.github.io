@@ -290,7 +290,7 @@ h1 span {
 .stat-grid {
     display: grid;
     grid-template-columns: auto 1fr 1fr;
-    gap: 0.75rem 1.1rem;
+    gap: 1rem 1.1rem;
     align-items: end;
 }
 
@@ -327,7 +327,7 @@ h1 span {
 }
 
 .stat-bar {
-    height: 7px;
+    height: 9px;
     margin-top: 0.3rem;
     border-radius: 4px;
     background: rgba(20, 24, 29, 0.07);
@@ -517,7 +517,11 @@ h3 {
 }
 
 .bench .bar-col {
-    width: 40%;
+    width: 36%;
+}
+
+.bench .mem-col {
+    width: 28%;
 }
 
 .bench tr.ours td:first-child {
@@ -673,8 +677,10 @@ h3 {
         grid-template-columns: 1fr;
     }
 
-    .bench .bar-col {
+    .bench .bar-col,
+    .bench .mem-col {
         width: auto;
+        min-width: 11rem;
     }
 
     .stat-card {

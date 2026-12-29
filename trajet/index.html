@@ -60,13 +60,13 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
                 </div>
 
                 <aside class="stat-card">
-                    <p class="stat-label">Reading a <span id="stat-size">LAMMPS</span> dump</p>
+                    <p class="stat-label">Peak read speed</p>
                     <div class="stat-grid" id="stat-grid">
                         <span class="stat-head"></span>
                         <span class="stat-head">Speed</span>
-                        <span class="stat-head">Peak memory</span>
+                        <span class="stat-head">Vs trajet</span>
                     </div>
-                    <p class="stat-note">Longer speed bars read faster; shorter memory bars use less. From the latest run in the repository.</p>
+                    <p class="stat-note">Each reader's best result at any dump size. Not every reader was run at every size. <a href="#benchmark">Full results below</a>.</p>
                 </aside>
             </section>
 
@@ -117,7 +117,7 @@ u.trajectory.timeseries(oxygen, start=<span class="n">100</span>, step=<span cla
                                 <th>Library</th>
                                 <th class="num">Read (s)</th>
                                 <th class="bar-col">MB/s</th>
-                                <th class="num">Peak memory</th>
+                                <th class="mem-col">Peak memory</th>
                             </tr>
                         </thead>
                         <tbody id="bench-body">

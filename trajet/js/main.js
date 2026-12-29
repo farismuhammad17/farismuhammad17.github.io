@@ -68,29 +68,35 @@ function statCell(value, unit, percent, tone) {
     return cell;
 }
 
-function renderStat(rows, size) {
+// Each library's fastest result at any size.
+function peakRates(results) {
+    const best = new Map();
+    results.forEach(r => best.set(r.library, Math.max(best.get(r.library) || 0, r.file_mb / r.seconds)));
+    return [...best].map(([library, rate]) => ({ library, rate })).sort((a, b) => b.rate - a.rate);
+}
+
+function renderStat(results) {
     const grid = document.getElementById("stat-grid");
-    const sorted = rows.slice().sort((a, b) => a.seconds - b.seconds);
-    const fastest = Math.max(...sorted.map(r => r.file_mb / r.seconds));
-    const heaviest = Math.max(...sorted.map(r => r.peak_mb));
-    const others = sorted.filter(r => !r.library.startsWith("trajet"));
-    const slowest = others[others.length - 1];
+    const peaks = peakRates(results);
+    const fastest = peaks[0].rate;
+    const slowest = peaks[peaks.length - 1];
 
-    document.getElementById("stat-size").textContent = sizeLabel(size);
-
-    sorted.forEach(r => {
-        const ours = r.library.startsWith("trajet");
-        const tone = ours ? "us" : r === slowest ? "last" : "mid";
-        const rate = r.file_mb / r.seconds;
+    peaks.forEach(p => {
+        const ours = p.library.startsWith("trajet");
+        const tone = ours ? "us" : p === slowest ? "last" : "mid";
 
         const name = document.createElement("span");
         name.className = ours ? "stat-name us" : "stat-name";
-        name.textContent = LIBRARY_NAMES[r.library] || r.library;
+        name.textContent = LIBRARY_NAMES[p.library] || p.library;
+
+        const ratio = fastest / p.rate;
+        const percent = (p.rate / fastest) * 100;
+        const times = p === peaks[0] ? "1" : ratio >= 10 ? Math.round(ratio) : ratio.toFixed(1);
 
         grid.append(
             name,
-            statCell(Math.round(rate), "MB/s", (rate / fastest) * 100, tone),
-            statCell(Math.round(r.peak_mb), "MB", (r.peak_mb / heaviest) * 100, tone),
+            statCell(Math.round(p.rate).toLocaleString("en-US"), "MB/s", percent, tone),
+            statCell(`${times}\u00d7`, p === peaks[0] ? "" : "slower", percent, tone),
         );
     });
 
@@ -98,9 +104,23 @@ function renderStat(rows, size) {
         grid.querySelectorAll(".stat-bar i").forEach(i => i.style.width = i.dataset.width)));
 }
 
+function barCell(percent, text) {
+    const td = document.createElement("td");
+    const bar = document.createElement("div");
+    bar.className = "bar";
+    const fill = document.createElement("i");
+    fill.style.width = `${percent}%`;
+    const label = document.createElement("span");
+    label.textContent = text;
+    bar.append(fill, label);
+    td.append(bar);
+    return td;
+}
+
 function renderTable(rows) {
     const body = document.getElementById("bench-body");
     const fastest = Math.max(...rows.map(r => r.file_mb / r.seconds));
+    const heaviest = Math.max(...rows.map(r => r.peak_mb));
 
     body.replaceChildren(...rows
         .slice()
@@ -117,19 +137,8 @@ function renderTable(rows) {
             time.className = "num";
             time.textContent = r.seconds.toFixed(3);
 
-            const speed = document.createElement("td");
-            const bar = document.createElement("div");
-            bar.className = "bar";
-            const fill = document.createElement("i");
-            fill.style.width = `${(rate / fastest) * 75}%`;
-            const label = document.createElement("span");
-            label.textContent = rate.toFixed(1);
-            bar.append(fill, label);
-            speed.append(bar);
-
-            const memory = document.createElement("td");
-            memory.className = "num";
-            memory.textContent = `${Math.round(r.peak_mb)} MB`;
+            const speed = barCell((rate / fastest) * 75, rate.toFixed(1));
+            const memory = barCell((r.peak_mb / heaviest) * 60, `${Math.round(r.peak_mb)} MB`);
 
             tr.append(name, time, speed, memory);
             return tr;
@@ -165,7 +174,7 @@ async function loadBenchmark() {
         if (!sizes.length) throw new Error("empty");
 
         const initial = sizes.find(s => s.toLowerCase() === DEFAULT_SIZE) ?? sizes[sizes.length - 1];
-        renderStat(bySize.get(initial), initial);
+        renderStat(results);
         renderMeta(data.meta);
 
         const buttons = document.getElementById("sizes");
