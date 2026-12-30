@@ -258,6 +258,10 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
                             <td>Starts a new page.</td>
                         </tr>
                         <tr>
+                            <td><code>\pdf[file="report.pdf"]<br>\pdf[file="report.pdf", pages=1, 3, 5-8]</code></td>
+                            <td>Adds the pages of another PDF, starting on the next page. The path can be absolute or relative to the document. <code>pages</code> picks specific pages, in the order listed: <code>5-8</code> is a range and <code>3-</code> runs to the last page.</td>
+                        </tr>
+                        <tr>
                             <td><code>::: columns 2 1<br>Left<br>+++<br>Right<br>:::</code></td>
                             <td>Columns, separated by <code>+++</code>. The numbers set the width ratio.</td>
                         </tr>
