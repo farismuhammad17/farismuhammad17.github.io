@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /cdn-cgi/
+Sitemap: https://ledgermap.farismuhd.dev/sitemap.xml

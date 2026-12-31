@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<!--
+----------------------------------------------------------------
+Copyright (c) 2026 Faris Muhammad. All rights reserved.
+
+    Unauthorized copying, modification, distribution, or use of
+    this file, via any medium, is strictly prohibited without
+    prior written permission.
+
+- farismuhd.dev
+----------------------------------------------------------------
+-->
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>LedgerMap</title>
+        <meta name="description" content="LedgerMap: a desktop financial visualization tool that turns recurring payments, one-off expenses and loans into a cash-flow graph.">
+        <link rel="icon" href="/assets/icon.png" type="image/png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+        <link rel="preload" href="/assets/lmroman10-bold.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="stylesheet" href="/css/style.css">
+        <script src="/js/main.js" defer></script>
+    </head>
+    <body>
+        <header class="topbar">
+            <a href="https://farismuhd.dev/" class="brand">Faris Muhammad</a>
+            <a href="/">ledgermap.farismuhd.dev</a>
+        </header>
+
+        <section class="sheet title-sheet">
+            <div class="title-grid">
+                <div class="title-text">
+                    <p class="kicker">A desktop financial visualization tool</p>
+                    <h1>LedgerMap</h1>
+                    <p class="subtitle">See where your money goes, before it goes.</p>
+                    <p class="byline">Faris Muhammad</p>
+                    <div class="actions">
+                        <a class="btn btn-primary" href="https://github.com/farismuhammad17/LedgerMap" target="_blank" rel="noopener">Source Code</a>
+                        <a class="btn btn-ghost" href="#download">Download</a>
+                    </div>
+                </div>
+                <figure class="figure">
+                    <img src="/assets/ledgermap_demo1.jpg" alt="LedgerMap graph of income and expenses over time, green bars for money in and red bars for money out" width="1577" height="835">
+                    <figcaption><b>Figure 1:</b> The cash-flow graph, day by day.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <div class="split" aria-hidden="true"><span class="split-g"></span><span class="split-r"></span></div>
+
+        <main class="sheet">
+            <section class="section">
+                <h2><span class="num">1</span>Features</h2>
+                <table class="syntax">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>What it does</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>Cost forecasting</code></td>
+                            <td>Visualises how money flows over time through a dynamic graph.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Recurring payments</code></td>
+                            <td>Tracks subscriptions, bills and regular income.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Singular expenses</code></td>
+                            <td>Logs one-off purchases on the day they happen.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Loan tracking</code></td>
+                            <td>Keeps loans on the timeline, so their effect on the total is visible.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Toggle inputs</code></td>
+                            <td>Include or exclude any entry to see how it changes the graph.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Remembers state</code></td>
+                            <td>Your inputs are kept between sessions, so closing the app loses nothing.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Import / export</code></td>
+                            <td>Save inputs as JSON and load them back in on another machine or after a reinstall.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Cross-platform</code></td>
+                            <td>Built with Electron, so it runs on Windows, macOS and Linux.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+
+        <div class="split" aria-hidden="true"><span class="split-g"></span><span class="split-r"></span></div>
+
+        <section class="sheet download-sheet" id="download">
+            <h2><span class="num">2</span>Download</h2>
+            <p class="lead">
+                Free and open source under the MIT License. The installers below come from the
+                <a href="https://github.com/farismuhammad17/LedgerMap/releases/latest" target="_blank" rel="noopener">latest GitHub release</a>.
+                Version <span data-version>1.4.2</span>.
+            </p>
+
+            <div class="platforms">
+                <article class="platform" data-os="windows">
+                    <p class="detected">Your system</p>
+                    <h3>Windows</h3>
+                    <dl>
+                        <dt>File</dt><dd>Setup .exe</dd>
+                        <dt>Size</dt><dd data-size>&mdash;</dd>
+                        <dt>Version</dt><dd data-version>1.4.2</dd>
+                    </dl>
+                    <a class="btn btn-primary" href="https://github.com/farismuhammad17/LedgerMap/releases/latest" target="_blank" rel="noopener">Download for Windows</a>
+                </article>
+
+                <article class="platform" data-os="mac">
+                    <p class="detected">Your system</p>
+                    <h3>macOS</h3>
+                    <dl>
+                        <dt>File</dt><dd>.dmg (Apple silicon)</dd>
+                        <dt>Size</dt><dd data-size>&mdash;</dd>
+                        <dt>Version</dt><dd data-version>1.4.2</dd>
+                    </dl>
+                    <a class="btn btn-primary" href="https://github.com/farismuhammad17/LedgerMap/releases/latest" target="_blank" rel="noopener">Download for macOS</a>
+                </article>
+
+                <article class="platform" data-os="linux">
+                    <p class="detected">Your system</p>
+                    <h3>Linux</h3>
+                    <dl>
+                        <dt>File</dt><dd>AppImage</dd>
+                        <dt>Size</dt><dd data-size>&mdash;</dd>
+                        <dt>Version</dt><dd data-version>1.4.2</dd>
+                    </dl>
+                    <a class="btn btn-primary" href="https://github.com/farismuhammad17/LedgerMap/releases/latest" target="_blank" rel="noopener">Download for Linux</a>
+                </article>
+            </div>
+
+            <p class="note">
+                Source code and the other release files are on the
+                <a href="https://github.com/farismuhammad17/LedgerMap" target="_blank" rel="noopener">GitHub repository</a>.
+            </p>
+        </section>
+
+        <footer class="footer">
+            <span>LedgerMap &middot; MIT License</span>
+            <a href="https://farismuhd.dev/">farismuhd.dev</a>
+        </footer>
+    </body>
+</html>
