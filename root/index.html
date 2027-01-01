@@ -106,21 +106,39 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
             },
             {
                 "@type": "SoftwareSourceCode",
-                "name": "Detrace",
-                "author": { "@id": "https://farismuhd.dev" },
-                "codeRepository": "https://github.com/farismuhammad17/Detrace",
-                "programmingLanguage": "Python",
-                "license": "https://spdx.org/licenses/Apache-2.0.html",
-                "description": "CLI cryptanalysis and entropy reduction engine powered by TensorFlow."
-            },
-            {
-                "@type": "SoftwareSourceCode",
                 "name": "CodeServer.py",
                 "author": { "@id": "https://farismuhd.dev" },
                 "codeRepository": "https://github.com/farismuhammad17/CodeServer.py",
                 "programmingLanguage": "Python",
                 "license": "https://spdx.org/licenses/Apache-2.0.html",
                 "description": "Remote development environment using Tailscale and Flask."
+            },
+            {
+                "@type": "SoftwareSourceCode",
+                "name": "TerminalFlightSim",
+                "author": { "@id": "https://farismuhd.dev" },
+                "codeRepository": "https://github.com/farismuhammad17/TerminalFlightSim",
+                "programmingLanguage": "C",
+                "license": "https://spdx.org/licenses/MIT.html",
+                "description": "Terminal flight simulator with raymarched, procedurally generated terrain."
+            },
+            {
+                "@type": "SoftwareSourceCode",
+                "name": "Vault",
+                "author": { "@id": "https://farismuhd.dev" },
+                "codeRepository": "https://github.com/farismuhammad17/Vault",
+                "programmingLanguage": "Python",
+                "license": "https://spdx.org/licenses/MIT.html",
+                "description": "CLI password and authentication code manager with encrypted storage."
+            },
+            {
+                "@type": "SoftwareSourceCode",
+                "name": "Detrace",
+                "author": { "@id": "https://farismuhd.dev" },
+                "codeRepository": "https://github.com/farismuhammad17/Detrace",
+                "programmingLanguage": "Python",
+                "license": "https://spdx.org/licenses/Apache-2.0.html",
+                "description": "CLI cryptanalysis and entropy reduction engine powered by TensorFlow."
             }
         ]
     }
@@ -466,6 +484,94 @@ Copyright (c) 2026 Faris Muhammad. All rights reserved.
         </div>
 
         <div class="page" data-page="7">
+            <h2>TerminalFlightSim</h2>
+            <a class="header-button" href="https://git.farismuhd.dev/repo/TerminalFlightSim">Source code</a>
+
+            <div class="tech-stack">
+                <span class="tech-tag">
+                    <img src="assets/logo_c.jpg" alt="C" class="tech-icon"> C
+                </span>
+                <span class="tech-tag">
+                    <img src="assets/logo_mit.jpg" alt="MIT" class="tech-icon"> MIT
+                </span>
+            </div>
+
+            <p>
+                As the name suggests, it's a flight simulator that runs in the terminal. It's a simple demonstration
+                written in C with no third-party libraries, and it runs on Linux and Windows.
+            </p>
+
+            <img src="assets/tfs_demo.png" alt="Flying over green hills in TerminalFlightSim" />
+
+            <p>
+                Every character cell on the terminal is treated as a pixel. For each one, the program sends a ray out from
+                the plane and steps along it until it hits the ground, which is called raymarching. If it never does, that
+                pixel is the sky. The terrain is generated as you fly, so there is no map to load.
+            </p>
+
+            <h3>Flight</h3>
+
+            <p>
+                The plane has thrust, drag, gravity, and lift. Climbing costs speed, and if you fly too slowly, the plane
+                stalls and its nose drops. Rolling turns the plane, and crashing puts you back at the start.
+            </p>
+
+            <h3>Controls</h3>
+
+            <p>
+                Press 'W' and 'S' to pitch down and up, 'A' and 'D' to roll left and right, and 'Q' and 'E' to throttle
+                down and up.
+            </p>
+        </div>
+
+        <div class="page" data-page="8">
+            <h2>Vault</h2>
+            <a class="header-button" href="https://git.farismuhd.dev/repo/Vault">Source code</a>
+
+            <div class="tech-stack">
+                <span class="tech-tag">
+                    <img src="assets/logo_py.jpg" alt="Python" class="tech-icon"> Python
+                </span>
+                <span class="tech-tag">
+                    <img src="assets/logo_mit.jpg" alt="MIT" class="tech-icon"> MIT
+                </span>
+            </div>
+
+            <p>
+                A small command-line tool I built to keep my passwords and authentication codes (like Google
+                Authenticator) in one encrypted file. It opens with a master password and then takes commands to add,
+                view, list, and remove entries.
+            </p>
+
+            <div class="code-block">$ python vault
+Password:
+>>> code add GitHub
+Setup key: JBSWY3DPEHPK3PXP
+Saved.
+>>> code GitHub
+032951 7s
+>>> pass add Email
+Password: hunter2
+Saved.
+>>> pass list
+Email</div>
+
+            <p>
+                An authentication code is worked out from a setup key and the current time, so Vault generates the same
+                codes as any other authenticator without needing the internet. The number beside the code is how
+                long it has left.
+            </p>
+
+            <h3>Encryption</h3>
+
+            <p>
+                The encryption key is derived from the master password using scrypt, and the file is encrypted with
+                AES-256-GCM. The master password is never stored, so forgetting it means losing the vault. It is a
+                personal project and hasn't been security audited.
+            </p>
+        </div>
+
+        <div class="page" data-page="9">
             <h2>Detrace</h2>
             <a class="header-button" href="https://git.farismuhd.dev/repo/Detrace">Source code</a>
 
@@ -550,8 +656,10 @@ Target: 54564a45566b30325645564a546b4a4551566454575535425755453950543039
                             <li><a href="https://md2.farismuhd.dev/">Markdown2</a></li>
                             <li><a href="https://logicgates.farismuhd.dev/">LogicGates</a></li>
                             <li><a href="https://ledgermap.farismuhd.dev/">LedgerMap</a></li>
-                            <li><a href="https://git.farismuhd.dev/repo/Detrace">Detrace</a></li>
                             <li><a href="https://git.farismuhd.dev/repo/CodeServer.py">CodeServer.py</a></li>
+                            <li><a href="https://git.farismuhd.dev/repo/TerminalFlightSim">TerminalFlightSim</a></li>
+                            <li><a href="https://git.farismuhd.dev/repo/Vault">Vault</a></li>
+                            <li><a href="https://git.farismuhd.dev/repo/Detrace">Detrace</a></li>
                         </ul>
                     </div>
                 </li>
